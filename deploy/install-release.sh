@@ -22,7 +22,7 @@ chown -R root:portfolio "$task_release"
 chmod -R u=rwX,g=rX,o= "$task_release"
 chown portfolio:portfolio "$task_release/.next/cache"
 chmod 750 "$task_release/.next/cache"
-task_previous=$(readlink -f /srv/portfolio/current || true)
+task_previous=$(readlink -e /srv/portfolio/current || true)
 if [[ -f /var/lib/portfolio/portfolio.sqlite ]]; then
     "$task_source/deploy/backup.sh"
 fi

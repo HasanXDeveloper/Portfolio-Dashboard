@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useState} from 'react';
-import ReactMarkdown from 'react-markdown';
+import dynamic from 'next/dynamic';
 import {ArrowUpRight,Copy,Check,ArrowRight,Github,Star,MapPin,Disc3} from 'lucide-react';
 import type {Content,Widget,Locale} from '@/lib/shared/schema';
 import {t} from '@/lib/shared/i18n';
@@ -9,7 +9,7 @@ import {Clock} from './Clock';
 import type {GithubData} from '@/lib/shared/github';
 export type {GithubData} from '@/lib/shared/github';
 export function SafeLink({href,children,className}:{href:string;children:React.ReactNode;className?:string}){return <a href={href} target={href.startsWith('mailto:')?undefined:'_blank'} rel="noopener noreferrer" className={className}>{children}</a>;}
-export function Markdown({text}:{text:string}){return <div className="markdown"><ReactMarkdown skipHtml components={{a:({href,children})=><a href={href} target="_blank" rel="noopener noreferrer">{children}</a>,img:()=>null}}>{text}</ReactMarkdown></div>;}
+export const Markdown=dynamic(()=>import('./Markdown'));
 export function Renderer({widget:w,content:c,locale,github,preview=false}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean}){
  const words=t(locale); const p=c.profile;const [copied,setCopied]=useState(false);
  if(w.type==='profile')return <div className="profile-content"><div className="profile-top">{p.avatar?<img src={p.avatar} width={72} height={72} alt={p.avatarAlt||p.name} className="avatar" fetchPriority="high"/>:<div className="avatar avatar-placeholder" aria-hidden="true">{p.name?p.name.split(' ').map(s=>s[0]).slice(0,2).join(''):'</>'}</div>}{p.availability&&<span className="status-pill"><i/>{p.availability}</span>}</div><div><h1>{p.name||words.noName}<span className="accent">.</span></h1><p className="role">{p.role||words.noRole}</p><p className="profile-bio">{p.bio||words.noBio}</p></div><div className="profile-bottom">{p.location?<span><MapPin size={14}/>{p.location}</span>:<span className="mono">DEVELOPER / PORTFOLIO</span>}<a href="#contact" className="circle-link" aria-label={words.contact}><ArrowUpRight size={20}/></a></div></div>;

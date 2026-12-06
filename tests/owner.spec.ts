@@ -45,6 +45,7 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await page.getByLabel('Название проекта').fill('Проект первой версии');
     await page.getByLabel('Адрес страницы (slug)').fill('owner-test-project');
     await page.getByLabel('Краткое описание').fill('Описание из черновика');
+    await page.getByLabel('История проекта — Markdown').fill('## Проверенная история');
     await page.getByLabel('Включить в следующую публикацию').check();
     await section(page, 'Виджеты и сетка');
     await page.getByLabel('Заголовок карточки').fill('Авторская карточка');
@@ -52,18 +53,18 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await visitor.goto('/');
     await expect(visitor.getByText('Проект первой версии')).toHaveCount(0);
     expect((await guest.request.get('/projects/owner-test-project')).status()).toBe(404);
-    const opened = context.waitForEvent('page');
     await page.getByRole('button', {name:'Предпросмотр', exact:true}).click();
-    const preview = await opened;
-    await expect(preview.getByRole('heading', {name:'Проект первой версии'})).toBeVisible();
-    await preview.close();
+    await expect(page.getByRole('heading', {name:'Проект первой версии'})).toBeVisible();
+    await page.getByRole('link',{name:/В редактор/}).click();
     await publish(page);
     await visitor.reload();
     await expect(visitor.getByText('Авторская карточка')).toBeVisible();
     await visitor.getByRole('link').filter({hasText:'Проект первой версии'}).click();
-    await expect(visitor.getByRole('heading', {name:'Проект первой версии'})).toBeVisible();
+    await expect(visitor).toHaveURL(/\/projects\/owner-test-project/);
+    await expect(visitor.locator('.project-page h1')).toHaveText('Проект первой версии');
     await visitor.reload();
     await expect(visitor.getByText('Описание из черновика')).toBeVisible();
+    await expect(visitor.getByRole('heading',{name:'Проверенная история'})).toBeVisible();
 
     const other = await context.newPage();
     await other.goto('/admin');
