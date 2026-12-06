@@ -1,0 +1,21 @@
+# Portfolio Dashboard
+- Read STATUS.md first, then relevant SPEC.md sections. Do not reread lockfiles/build output.
+- Product: Russian-first personal portfolio; no invented owner facts. Demo explicitly labeled and never published.
+- Stack: Next.js App Router, strict TypeScript, React, CSS tokens, Motion, react-grid-layout, Zod, SQLite.
+- Commands: npm run dev; npm run check (lint + typecheck); npm test; npm run build; npm run test:e2e.
+- lib/shared: Zod schemas, public-safe types, widget registry and layout rules; no server imports.
+- lib/server: SQLite, authentication, snapshots, uploads, integration caching. Never import into client components.
+- components/dashboard + widgets: public UI; app/admin + components/admin: owner tools.
+- One WidgetShell, one registry, one layout engine, one app/globals.css token source.
+- Background #000; transparent bounded glass, local highlights, system typography, Lucide icons.
+- Motion respects reduced-motion; low-effects mode and CSS fallback. No arbitrary HTML/JS/iframe.
+- Draft writes use revision checks; publish atomically creates validated public DTO; retain five versions.
+- Authentication on every private handler, HttpOnly sessions, origin/CSRF checks, bounded bodies and uploads.
+- URLs allow only explicitly safe protocols. Uploaded images re-encoded; SVG/HTML disallowed.
+- No secrets in public DTO, logs, localStorage, repository or NEXT_PUBLIC variables.
+- Database/media/backups stay on persistent disk, ignored by Git. Never run tests on production data.
+- All external integrations optional; cached GitHub data only; no fabricated statistics.
+- Each stage: targeted tests + check; build/screenshots where relevant; update STATUS/ROADMAP; commit; push if remote available.
+- No force push, branch deletion, destructive migrations, or unrelated DNS changes.
+- User authorized deployment and DNS changes for x0vpn.xyz only; no repeated approval needed.
+- Avoid rewriting stable modules. Delegate bounded independent tasks with explicit file ownership.
