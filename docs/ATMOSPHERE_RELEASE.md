@@ -27,3 +27,5 @@ WebKit выявил overflow от отрицательного inset фонов�
 Lighthouse и FPS после этого этапа не измерялись. Размер canvas — ограничение нагрузки, а не доказательство60FPS. Linux WebKit не заменяет настоящий Safari/iPhone. Числа предыдущего выпуска нельзя приписывать этому этапу.
 
 Финальное подтверждение: WebKit390, renderer=webgl, без overflow/JS ошибок. CDP touch hold/drag/resize/reload/native scroll прошёл48.8с. Фокусный dialog/Escape/deep-link тест прошёл13.2с при reduced motion, независимо от нагрузки software WebGL. Аппаратная плавность самого shared-element перехода в этом этапе не измерялась.
+
+Выпуск3cac5e2 установлен на https://x0vpn.xyz; backup193211Z и предыдущий3fb7948 сохранены. Live390/1440: настоящий WebGL, нет overflow/JS ошибок, health200/private API401/login доступны. `live-*` screenshots показывают реальные незаполненные данные сайта; прочие — явно тестовую fixture. GitHub синхронизация требует авторизации.
