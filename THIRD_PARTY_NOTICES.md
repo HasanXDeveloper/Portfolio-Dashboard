@@ -1,6 +1,6 @@
 # Third-party sources and licenses
 
-The application uses original layout and glass styling. No complete third-party site, paid component, generated external script, font, or image was copied. System fonts require no bundled font assets. Exact installed packages and transitive versions are recorded in `package-lock.json`; their license files remain in the distributions.
+The application retains its original architecture and uses adapted, attributed visual snippets listed below. No complete third-party site or paid component was copied. System fonts require no bundled font assets. Exact installed packages and transitive versions are recorded in `package-lock.json`; their license files remain in the distributions.
 
 ## Package sources
 
@@ -28,3 +28,12 @@ This inventory documents the selected stack; entries do not imply that optional 
 - [Motion documentation](https://motion.dev/docs/react) and [React Grid Layout documentation](https://github.com/react-grid-layout/react-grid-layout): API references for library integration.
 
 No claim of an exact reproduction of Apple's system Liquid Glass is made. Apple names are descriptive references, not this site's brand or bundled assets.
+
+## Visual refactor sources
+
+- **Liquid glass material** adapts CSS/SVG layering from [dpawlikowski/liquid-glass](https://github.com/dpawlikowski/liquid-glass), commit `0e98505`, Copyright (c) 2026 liquid-glass contributors, MIT. Vendored source retains its license. SVG motion is disabled and optics are restricted to selected surfaces. Research and source comparison are documented in [docs/VISUAL_RESEARCH.md](docs/VISUAL_RESEARCH.md).
+- **Profile planet** adapts the individual [CSS 3D Lab planet snippet](https://css3dlab.edgarasneverdauskas.com/models/planet/). Copyright (c) 2026 Edgaras Neverdauskas (https://css3dlab.edgarasneverdauskas.com). The snippet HTML/CSS is [MIT](https://github.com/Evirtual/css-3d-lab/blob/main/LICENSES/MIT-snippets.txt). This permission applies to the model snippet; the gallery/tool code uses a separate license and is not included.
+- **Technology logos** are curated [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons) SVGs under CC0 1.0, with full text in [public/icons/LICENSE.md](public/icons/LICENSE.md). Brand marks identify technologies and do not imply endorsement. No full icon runtime is installed.
+- **Shared-element interaction reference** is [Motion-Primitives Morphing Dialog](https://github.com/ibelick/motion-primitives/blob/main/components/core/morphing-dialog.tsx), [MIT](https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md). The site's implementation uses the existing Motion dependency and preserves independent project URLs.
+
+React Bits sources were evaluated, including GlassSurface, FluidGlass, GlassIcons, GlareHover and Orb at commit `5427a69`. Their current license is MIT + Commons Clause, not plain MIT. No React Bits implementation is bundled. simple-liquid-glass, CodePen, 21st, Magic UI, Aceternity and Codrops were research references; their implementations/assets are not bundled. Browser-demo access failures are recorded in the research document.
