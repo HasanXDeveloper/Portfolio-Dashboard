@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-06T18:42:12.501Z",
+  "url": "https://x0vpn.xyz/",
+  "environment": {
+    "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "benchmarkIndex": 494.5,
+    "credits": {
+      "axe-core": "4.14.1",
+      "ard": "0.91 (03063a3)"
+    }
+  },
+  "settings": {
+    "formFactor": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "throttlingMethod": "simulate"
+  },
+  "categories": {
+    "performance": 0.57,
+    "accessibility": 0.96,
+    "best-practices": 0.96,
+    "seo": 0.66,
+    "agentic-browsing": 0.5
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "value": 2338.5045,
+      "display": "2.3 s"
+    },
+    "largest-contentful-paint": {
+      "value": 2338.5045,
+      "display": "2.3 s"
+    },
+    "total-blocking-time": {
+      "value": 11068.5,
+      "display": "11,070 ms"
+    },
+    "cumulative-layout-shift": {
+      "value": 0,
+      "display": "0"
+    },
+    "speed-index": {
+      "value": 8092.8809520942505,
+      "display": "8.1 s"
+    }
+  },
+  "scriptTransferBytes": 252809,
+  "warnings": [
+    "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about [calibrating an appropriate CPU slowdown multiplier](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#cpu-throttling)."
+  ],
+  "interaction": {
+    "url": "https://x0vpn.xyz",
+    "browser": "159.0.8154.6",
+    "viewport": "1440x900",
+    "cpuThrottle": 1,
+    "recording": false,
+    "visibility": "visible",
+    "samples": 77,
+    "medianFrameMs": 16.699999999999818,
+    "p95FrameMs": 66.60000000000036,
+    "longTasks": 4,
+    "maxLongTaskMs": 171
+  },
+  "accessibilityFollowup": {
+    "date": "2026-12-06T18:48:43.763Z",
+    "release": "3fb7948",
+    "score": 1,
+    "failedAudits": []
+  }
+}
