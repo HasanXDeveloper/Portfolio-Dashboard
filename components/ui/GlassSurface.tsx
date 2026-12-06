@@ -15,7 +15,7 @@ export function GlassSurface({as:Element='div',children,className='',variant='ca
  return <Element {...props} ref={node=>{surface.current=node;}} className={`liquid-glass liquid-glass--static glass-surface surface-${variant} ${optical?'surface-optical':''} ${className}`}
   onPointerMove={event=>{
    props.onPointerMove?.(event);
-   if(event.pointerType!=='mouse'||!surface.current)return;
+   if(event.pointerType!=='mouse'||!surface.current||surface.current.closest('.is-editing'))return;
    const rect=surface.current.getBoundingClientRect();
    surface.current.style.setProperty('--pointer-x',`${((event.clientX-rect.left)/rect.width)*100}%`);
    surface.current.style.setProperty('--pointer-y',`${((event.clientY-rect.top)/rect.height)*100}%`);

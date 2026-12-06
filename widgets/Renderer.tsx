@@ -3,17 +3,18 @@ import Link from 'next/link';
 import {useState} from 'react';
 import dynamic from 'next/dynamic';
 import {m,AnimatePresence} from 'motion/react';
-import {ArrowUpRight,Copy,Check,ArrowRight,Github,Star,MapPin,Disc3,Folder,ChevronLeft,ChevronRight,Layers3,Code2,Mail} from 'lucide-react';
+import {ArrowUpRight,Copy,Check,ArrowRight,Github,Star,MapPin,Disc3,Folder,ChevronLeft,ChevronRight,Mail} from 'lucide-react';
 import type {Content,Widget,Locale,Project} from '@/lib/shared/schema';
 import {t} from '@/lib/shared/i18n';
 import {Clock} from './Clock';
+import {TechStack} from './TechStack';
 import {AnimatedNumber} from './AnimatedNumber';
 import {GlassSurface} from '@/components/ui/GlassSurface';
 import type {GithubData} from '@/lib/shared/github';
 export type {GithubData} from '@/lib/shared/github';
 export function SafeLink({href,children,className}:{href:string;children:React.ReactNode;className?:string}){return <a href={href} target={href.startsWith('mailto:')?undefined:'_blank'} rel="noopener noreferrer" className={className}>{children}</a>;}
 export const Markdown=dynamic(()=>import('./Markdown'));
-const logoAliases:Record<string,string>={react:'react',reactjs:'react',typescript:'typescript',ts:'typescript',javascript:'javascript',js:'javascript',nextjs:'nextdotjs',next:'nextdotjs',nodejs:'nodedotjs',node:'nodedotjs',python:'python',postgresql:'postgresql',postgres:'postgresql',docker:'docker',git:'git',linux:'linux',figma:'figma',go:'go',golang:'go',rust:'rust'};
+
 
 export function Renderer({widget:w,content:c,locale,github,preview=false,onProject}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;onProject?:(project:Project)=>void}){
  const words=t(locale);const p=c.profile;
@@ -39,10 +40,7 @@ export function Renderer({widget:w,content:c,locale,github,preview=false,onProje
    </Link>
   </m.div></AnimatePresence>{projects.length>1&&<div className="project-pagination"><span>{(projectIndex%projects.length)+1} / {projects.length}</span><button aria-label={locale==='ru'?'Предыдущий проект':'Previous project'} onClick={()=>setProjectIndex((projectIndex-1+projects.length)%projects.length)}><ChevronLeft size={17}/></button><button aria-label={locale==='ru'?'Следующий проект':'Next project'} onClick={()=>setProjectIndex((projectIndex+1)%projects.length)}><ChevronRight size={17}/></button></div>}</div>;
  }
- if(w.type==='stack')return w.items.length?<div className={`stack-list ${w.size==='L'?'stack-expanded':''}`}>{w.items.map((item,index)=>{
-  const slug=logoAliases[item.title.toLowerCase().replace(/[^a-z]/g,'')];
-  return <div className="tech-item" key={`${item.title}-${index}`} title={item.title}><span className="tech-mark">{slug?<img src={`/icons/${slug}.svg`} alt="" width={26} height={26}/>:<Code2 size={24} strokeWidth={1.4}/>}</span><div><strong>{item.title}</strong>{item.detail&&<small>{item.detail}</small>}</div></div>;
- })}</div>:<div className="empty-state compact-empty"><Layers3 size={25} strokeWidth={1.2}/><p>{words.stackEmpty}</p></div>;
+ if(w.type==='stack')return <TechStack widget={w} locale={locale}/>;
  if(w.type==='github'){
   if(!github||!['ok','stale'].includes(github.status))return <div className="github-empty"><Github size={27} strokeWidth={1.2}/><p>{github?.status==='loading'?(locale==='ru'?'Обновляется…':'Updating…'):github?.status==='error'?(locale==='ru'?'Временно недоступен':'Temporarily unavailable'):words.githubEmpty}</p></div>;
   const months=Array.from({length:6},(_,index)=>{const date=new Date();date.setUTCMonth(date.getUTCMonth()-5+index,1);return {date,count:github.repositories.filter(repo=>repo.updatedAt.slice(0,7)===date.toISOString().slice(0,7)).length};});

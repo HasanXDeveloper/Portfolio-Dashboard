@@ -1,22 +1,26 @@
 # Status
-2026-12-06. Ветка feature/portfolio-dashboard. В работе масштабный визуальный рефакторинг по новому запросу владельца.
+2026-12-06. Ветка feature/portfolio-dashboard. Визуальный рефакторинг.
 
-## Стабильная основа
-- Live https://x0vpn.xyz, systemd portfolio + Caddy, постоянные данные /var/lib/portfolio. Владелец owner; пароль /etc/portfolio/owner-password (600).
-- Бэкенд, БД, auth, media, publish/rollback сохраняются. Прошлая версия ef65802 доступна для отката.
-- GitHub содержит SPEC.md. HTTPS push ранее отклонён из-за отсутствия Git-авторизации; connector GitHub отсутствует в текущей сессии.
+## Основа
+- Live https://x0vpn.xyz, systemd portfolio + Caddy; постоянные данные /var/lib/portfolio. До нового выпуска production на ef65802. Данные не заменялись.
+- Владелец owner; пароль /etc/portfolio/owner-password (600). Backend/API/SQLite/auth/media/publish сохранены.
+- Origin https://github.com/HasanXDeveloper/Portfolio-Dashboard.git. HTTPS push ранее отклонён из-за отсутствия Git-авторизации; connector GitHub отсутствует.
 
-## Выполнено
-- Изучены визуальные модули и исходники указанных решений, проверены лицензии. docs/VISUAL_RESEARCH.md.
-- Baseline7 ширин в docs/screenshots/refactor-before.
-- Созданы GlassSurface с MIT dpaw CSS/SVG, статической оптикой и Safari fallback, CSS-сфера из MIT snippet,13 Simple Icons CC0.
-- Переработаны мобильная сетка, виджеты, Motion-переходы и project dialog. Включён touch drag/resize RGL, длительное нажатие, плавающий toolbar. Код пока проверяется.
-- Первый скриншот выявил ожидание lazy Motion и обрезку логотипов. Исправлено видимое SSR-появление и компактные ряды иконок.
+## Завершено
+- 3c02565: исходники, лицензии, baseline семи ширин.
+- 41b1939: единый GlassSurface, компактные сетки, Motion, drag/touch/resize, project dialog.
+- Следующий коммит: оптимизация editing, большой Tech Stack с категориями, общий alertdialog админки, исправления обложки и пользовательского заголовка; финальная визуальная приёмка.
+- docs/VISUAL_RESEARCH.md, VISUAL_ROADMAP.md и VISUAL_ACCEPTANCE.md содержат решения и воспроизводимые проверки. Лицензии сохранены.
 
-## Сейчас
-- Dev :3100, DATA_DIR=.local/visual-data, DEMO_MODE=true. Production пока на прежнем дизайне.
-- Сборка прошла. 30 unit/integration тестов прошли. Все8 Chromium E2E покрыты (7 общим прогоном, исправленная клавиатурная перестановка отдельно). WebKit прошёл7ширин, drag и modal на изолированном HTTPS. Firefox/скриншоты/owner workflow ещё в процессе.
-- План и критерии docs/VISUAL_ROADMAP.md. После тестов переснять after7ширин и проверить глазами, затем build/owner workflow/performance/релиз.
-- Не считать визуальную приёмку пройденной до touch, modal/focus и скриншотов. Реальные Safari/iOS, GPU60FPS не заявлены.
+## Проверено
+- 30 unit/integration тестов, production build, check (один существующий lint warning о скачивании архива).
+- Публичные Chromium E2E, keyboard reorder; отдельный финальный CDP touch hold/drag/resize/reload/scroll и project focus/Escape/deep link: 2 passed.
+- Полный owner E2E: passed 59.1с, включая CRUD, preview, publish, конфликт, rollback, logout и high/compact.
+- Chromium/WebKit/Firefox на375/390/430/768/1024/1440/1920, mouse drag и modal: без overflow/JS ошибок. Часовой пояс Tokyo и категории stack проверены.
+- Скриншоты до в refactor-before, демонстрационная временная БД в refactor-fixture. Гостевые traces docs/interactions. Fixture никогда не публикуется на production.
+- Настоящие Safari/iPhone и аппаратные60FPS не проверены. Linux WebKit/RAF не являются такой проверкой.
 
-QA теперь запускается `node scripts/run-visual-release.mjs` после build. Временная база и локальный HTTPS на3143, сертификат только для QA. CSP production не изменён. До этого WebKit корректно блокировал HTTP-ресурсы из-за upgrade-insecure-requests. Текущий лог /tmp/visual-https-qa.log. Production пока на ef65802.
+## Далее
+1. Коммит проверенного UI, deploy/install-release.sh (backup включён), live read-only smoke на7ширинах.
+2. Изолированные Lighthouse и Chromium interaction measurements; обновить PERFORMANCE.md и refactor-after.
+3. Финальная документация/коммит; push если авторизация доступна, иначе явно оставить блокер.

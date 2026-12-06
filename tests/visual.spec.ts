@@ -40,6 +40,12 @@ test('mobile long press, real touch drag, resize and persistence',async({browser
   await page.reload();
   expect(await page.evaluate(key=>localStorage.getItem(key),layoutKey)).toBe(saved);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.evaluate(()=>scrollTo(0,0));
+  await expect(page.locator('.site')).toHaveAttribute('data-ready','true');
+  await touch('touchStart',40,700);
+  for(let step=1;step<=8;step++)await touch('touchMove',40,700-step*20);
+  await touch('touchEnd');
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(0);
  }finally{await context.close();}
 });
 test('project morph dialog traps focus, closes with Escape and keeps deep link',async({page})=>{

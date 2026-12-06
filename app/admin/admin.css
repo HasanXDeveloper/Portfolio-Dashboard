@@ -14,3 +14,4 @@
 .admin-sidebar nav button{transition:background .18s,transform .18s}.admin-sidebar nav button:active{transform:scale(.98)}.admin-save-status{transition:color .18s}.admin-content-fields>.admin-panel{animation:admin-panel-in .2s ease-out}
 @keyframes admin-panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .admin-widget-preview .widget-motion{height:100%}.admin-layout-widget{height:100%}.admin-layout-canvas{--gap:14px}
+.admin-overview-symbol{display:none}.admin-overview-hero{background:rgba(255,255,255,.02);border-color:#ffffff20;border-radius:20px;padding:22px}.admin-overview-hero h2{font-size:26px}.admin-stats>div{border-radius:18px;background:rgba(255,255,255,.025)}

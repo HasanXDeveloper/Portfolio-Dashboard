@@ -16,7 +16,7 @@ export function visualLayouts(layouts:Layouts, widgets:Widget[], compact?:{noCov
  };
  // A compact author-independent presentation migration; content and stored publication stay intact.
  for(const widget of widgets){
-  const [width,height,mobileWidth,mobileHeight]=sizes[widget.type]||[4,3,widget.size==='S'?1:2,widget.size==='L'?5:3];
+  const [width,height,mobileWidth,mobileHeight]=(widget.type==='stack'&&widget.size==='L'?[6,5,2,5]:sizes[widget.type])||[4,3,widget.size==='S'?1:2,widget.size==='L'?5:3];
   const desktopHeight=widget.type==='projects'&&compact?.noCover?4:widget.type==='github'&&compact?.githubOff?2:height;
   const smallHeight=widget.type==='projects'&&compact?.noCover?3:widget.type==='github'&&compact?.githubOff?2:mobileHeight;
   result.lg.push({i:widget.id,x:0,y:0,w:width,h:desktopHeight});
@@ -25,7 +25,9 @@ export function visualLayouts(layouts:Layouts, widgets:Widget[], compact?:{noCov
  }
  for(const bp of ['lg','md','sm'] as const){
   const order=bp==='sm'?['profile','clock','stack','projects','github','contact']:['profile','projects','stack','github','clock','contact'];
-  const sorted=[...result[bp]].sort((a,b)=>order.indexOf(widgets.find(w=>w.id===a.i)!.type)-order.indexOf(widgets.find(w=>w.id===b.i)!.type));
+  const primaryIds=order.map(type=>widgets.find(widget=>widget.type===type)?.id);
+  const rank=(id:string)=>{const index=primaryIds.indexOf(id);return index<0?order.length+widgets.findIndex(widget=>widget.id===id):index;};
+  const sorted=[...result[bp]].sort((a,b)=>rank(a.i)-rank(b.i));
   const cols=bp==='lg'?12:bp==='md'?6:2;
   const placed:typeof sorted=[];
   for(const item of sorted){

@@ -12,14 +12,16 @@ async function save(page: Page) {
   await page.getByRole('button', {name:'Сохранить', exact:true}).click();
   await expect(page.locator('.admin-save-status')).toContainText('Черновик сохранён');
 }
+async function acceptConfirmation(page:Page){
+  await page.getByRole('alertdialog').getByRole('button',{name:'Подтвердить',exact:true}).click();
+  await expect(page.getByRole('alertdialog')).toHaveCount(0);
+}
 async function publish(page: Page) {
   await page.bringToFront();
-  page.once('dialog', dialog => dialog.accept());
-  const [response] = await Promise.all([
-    page.waitForResponse(reply => reply.url().endsWith('/api/admin/publish') && reply.request().method() === 'POST', {timeout: 20000}),
-    page.getByRole('button', {name:'Опубликовать', exact:true}).click({timeout: 20000}),
-  ]);
-  expect(response.status()).toBe(200);
+  const response=page.waitForResponse(reply=>reply.url().endsWith('/api/admin/publish')&&reply.request().method()==='POST',{timeout:20000});
+  await page.getByRole('button',{name:'Опубликовать',exact:true}).click();
+  await acceptConfirmation(page);
+  expect((await response).status()).toBe(200);
 }
 
 test('owner can edit, preview, publish and roll back while preserving unpublished work', async ({page, browser, context, baseURL}) => {
@@ -50,6 +52,15 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await section(page, 'Виджеты и сетка');
     await page.getByLabel('Заголовок карточки').fill('Авторская карточка');
     await save(page);
+    await section(page,'Внешний вид');
+    await page.getByLabel('Интенсивность стекла').selectOption('high');
+    await page.getByLabel('Плотность карточек').selectOption('compact');
+    await save(page);
+    await page.getByRole('button',{name:'Опубликовать',exact:true}).click();
+    await expect(page.getByRole('alertdialog').getByRole('button',{name:'Отмена',exact:true})).toBeFocused();
+    await page.screenshot({path:'docs/screenshots/refactor-fixture/admin-confirm.png',fullPage:false});
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('alertdialog')).toHaveCount(0);
     await visitor.goto('/');
     await expect(visitor.getByText('Проект первой версии')).toHaveCount(0);
     expect((await guest.request.get('/projects/owner-test-project')).status()).toBe(404);
@@ -59,6 +70,9 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await publish(page);
     await visitor.reload();
     await expect(visitor.getByText('Авторская карточка')).toBeVisible();
+    await expect(visitor.locator('.site')).toHaveClass(/glass-high/);
+    await expect(visitor.locator('.site')).toHaveClass(/density-compact/);
+    expect(await visitor.locator('.widget').first().evaluate(element=>getComputedStyle(element).backdropFilter)).toContain('15px');
     await visitor.getByRole('link').filter({hasText:'Проект первой версии'}).click();
     await expect(visitor.getByRole('dialog')).toBeVisible();
     await visitor.getByRole('link',{name:'Открыть страницу',exact:true}).click();
@@ -76,8 +90,8 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await save(page);
     await other.getByLabel('Роль').fill('Устаревшая вкладка');
     await expect(other.getByRole('heading', {name:'Черновик изменён в другой вкладке'})).toBeVisible({timeout:15000});
-    other.once('dialog', dialog => dialog.accept());
     await other.getByRole('button', {name:'Загрузить с сервера'}).click();
+    await acceptConfirmation(other);
     await expect(other.getByLabel('Роль')).toHaveValue('Сохранено в основной вкладке');
     await other.close();
 
@@ -87,16 +101,16 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await publish(page);
     await visitor.reload();
     await expect(visitor.getByRole('heading', {name:'Проект второй версии'})).toBeVisible();
-    page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', {name:'Удалить', exact:true}).click();
+    await acceptConfirmation(page);
     await save(page);
     await visitor.reload();
     await expect(visitor.getByRole('heading', {name:'Проект второй версии'})).toBeVisible();
 
     await section(page, 'Настройки и копии');
-    page.once('dialog', dialog => dialog.accept());
     const rollback = page.waitForResponse(reply => reply.url().endsWith('/api/admin/rollback') && reply.request().method() === 'POST');
     await page.getByRole('button', {name:'Восстановить', exact:true}).last().click();
+    await acceptConfirmation(page);
     expect((await rollback).status()).toBe(200);
     await visitor.reload();
     await expect(visitor.getByRole('heading', {name:'Проект первой версии'})).toBeVisible();

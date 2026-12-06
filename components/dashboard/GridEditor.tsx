@@ -36,8 +36,8 @@ export default function GridEditor({layouts, widgets, breakpoint, onChange, rend
       width={width}
       gridConfig={{cols: columns[breakpoint], rowHeight: gridMetrics.row, margin: [gap, gap], containerPadding: [0, 0]}}
       layout={layout}
-      dragConfig={{enabled: true, handle: '.drag-handle', bounded: true}}
-      resizeConfig={{enabled: true, handles: ['e','s','se']}}
+      dragConfig={{enabled: true, handle: '.drag-handle', bounded: true, enableUserSelectHack:false}}
+      resizeConfig={{enabled: true, handles: ['e','s','se'], enableUserSelectHack:false}}
       onDragStart={()=>containerRef.current?.classList.add('grid-active')}
       onDragStop={(...args)=>{containerRef.current?.classList.remove('grid-active');save(args[0]);}}
       onResizeStart={()=>containerRef.current?.classList.add('grid-active')}
