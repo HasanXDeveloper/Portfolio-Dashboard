@@ -60,6 +60,8 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await visitor.reload();
     await expect(visitor.getByText('Авторская карточка')).toBeVisible();
     await visitor.getByRole('link').filter({hasText:'Проект первой версии'}).click();
+    await expect(visitor.getByRole('dialog')).toBeVisible();
+    await visitor.getByRole('link',{name:'Открыть страницу',exact:true}).click();
     await expect(visitor).toHaveURL(/\/projects\/owner-test-project/);
     await expect(visitor.locator('.project-page h1')).toHaveText('Проект первой версии');
     await visitor.reload();

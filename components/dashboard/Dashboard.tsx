@@ -1,32 +1,87 @@
 'use client';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {useEffect,useState,type CSSProperties} from 'react';
-import {LayoutGrid,RotateCcw,Check,ArrowUpRight,SlidersHorizontal} from 'lucide-react';
-
-import type {Content,Layouts,Locale,Widget} from '@/lib/shared/schema';
+import {useEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
+import {LazyMotion,MotionConfig,LayoutGroup,AnimatePresence,m} from 'motion/react';
+import {LayoutGrid,RotateCcw,Check,SlidersHorizontal,Folder,Mail,Github} from 'lucide-react';
+import type {Content,Layouts,Locale,Widget,Project} from '@/lib/shared/schema';
 import {normalizeLayouts,readLocalLayout,serializeLayout,LOCAL_LAYOUT_KEY,reorderLayout,type Breakpoint} from '@/lib/shared/layout';
+import {visualLayouts} from '@/lib/shared/visual-layout';
+import {spring} from '@/lib/shared/motion';
 import {t} from '@/lib/shared/i18n';
+import {GlassSurface} from '@/components/ui/GlassSurface';
 import {WidgetShell} from './WidgetShell';
 import {Renderer,type GithubData} from '@/widgets/Renderer';
+const features=()=>import('@/lib/shared/motion-features').then(module=>module.default);
 const GridEditor=dynamic(()=>import('./GridEditor'),{ssr:false,loading:()=> <p className="muted" role="status">Загрузка редактора…</p>});
+const ProjectDialog=dynamic(()=>import('./ProjectDialog'),{ssr:false});
+
 export function Dashboard({content,publishedId,locale:initialLocale='ru',github,preview=false,demo=false}:{content:Content;publishedId:string;locale?:Locale;github?:GithubData|null;preview?:boolean;demo?:boolean}){
- const [locale,setLocale]=useState(initialLocale);const [editing,setEditing]=useState(false);const [layouts,setLayouts]=useState(()=>normalizeLayouts(content.layouts,content.widgets));const [bp,setBp]=useState<Breakpoint>('lg');const [notice,setNotice]=useState('');const [low,setLow]=useState(false); const words=t(locale);
- const widgets=content.widgets.filter(w=>w.visible);
- useEffect(()=>{if(preview)return;try{const result=readLocalLayout(localStorage.getItem(LOCAL_LAYOUT_KEY),publishedId,content.layouts,widgets);setLayouts(result.layouts);if(result.outdated)setNotice(t(initialLocale).newLayout);}catch{}},[publishedId,content,initialLocale,preview]); // eslint-disable-line react-hooks/exhaustive-deps
- useEffect(()=>{const update=()=>setBp(window.innerWidth>=1100?'lg':window.innerWidth>=700?'md':'sm');update();window.addEventListener('resize',update);return()=>window.removeEventListener('resize',update);},[]);
- function save(next:Layouts){const normalized=normalizeLayouts(next,widgets);setLayouts(normalized);if(!preview)try{localStorage.setItem(LOCAL_LAYOUT_KEY,serializeLayout(normalized,publishedId));}catch{setNotice(locale==='ru'?'Браузер не разрешил сохранить сетку.':'Your browser could not save the layout.');}}
- function reset(){setLayouts(normalizeLayouts(content.layouts,widgets));try{localStorage.removeItem(LOCAL_LAYOUT_KEY);}catch{}setNotice('');}
- function size(w:Widget,d:-1|1){const next=structuredClone(layouts);const l=next[bp].find(l=>l.i===w.id);if(l){l.h=Math.max(2,Math.min(12,l.h+d));save(next);}}
- const render=(w:Widget)=><WidgetShell widget={w} locale={locale} editing={editing} onMove={d=>save(reorderLayout(layouts,w.id,d,bp))} onSize={d=>size(w,d)}><Renderer widget={w} content={content} locale={locale} github={github} preview={preview}/></WidgetShell>;
- const toggleLanguage=()=>{const next=locale==='ru'?'en':'ru';setLocale(next);document.documentElement.lang=next;const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(null,'',url);};
- return <><div className={`site accent-${content.settings.accent} glass-${low?'low':content.settings.glass} density-${content.settings.density} ${editing?'is-editing':''}`}>
-  <a className="skip-link" href="#dashboard">{locale==='ru'?'Перейти к содержимому':'Skip to content'}</a>
-  <header className="site-header"><Link className="brand" href={`/?lang=${locale}`} aria-label={locale==='ru'?'Главная':'Home'}><span className="brand-mark">p<ArrowUpRight size={17}/></span><span>{content.profile.name||'portfolio'}<small>PERSONAL SPACE</small></span></Link><nav aria-label={locale==='ru'?'Основная навигация':'Main navigation'}><button className="language-button" onClick={toggleLanguage} aria-label={locale==='ru'?'Switch to English':'Переключить на русский'}><span className={locale==='ru'?'selected':''}>RU</span><i>/</i><span className={locale==='en'?'selected':''}>EN</span></button><button className={`header-button ${editing?'active':''}`} aria-pressed={editing} aria-label={editing?words.done:words.customize} onClick={()=>setEditing(!editing)}>{editing?<Check size={16}/>:<LayoutGrid size={16}/>}<span>{editing?words.done:words.customize}</span></button><a className="header-contact" href="#contact">{words.contact}<ArrowUpRight size={16}/></a></nav></header>
-  {(preview||demo)&&<div className="preview-banner">{preview?words.preview:locale==='ru'?'Демонстрация дизайна · Все данные — примеры':'Design preview · All content is illustrative'}{preview&&<Link href="/admin">← {locale==='ru'?'В редактор':'Back to editor'}</Link>}</div>}
-  <main id="dashboard"><div className="section-heading"><div className="eyebrow"><span className="tiny-dot"/> {locale==='ru'?'ЦИФРОВОЕ ПРОСТРАНСТВО':'DIGITAL SPACE'}</div><span className="small muted">{locale==='ru'?'Идеи. Код. Детали.':'Ideas. Code. Details.'}</span></div>
-  {editing&&<div className="customize-bar" role="status"><p>{words.local}<span className="desktop-hint"> · {locale==='ru'?'Тяните за ручку или используйте кнопки':'Drag the handle or use the controls'}</span></p><button className="button subtle" onClick={reset}><RotateCcw size={14}/>{words.reset}</button></div>}{notice&&<p className="notice" role="status">{notice}</p>}
-  {editing?<GridEditor layouts={layouts} widgets={widgets} onChange={save} breakpoint={bp} renderWidget={render}/>:<div className="bento-grid">{widgets.map(w=>{const style:Record<string,string|number>={};for(const b of ['lg','md','sm'] as const){const l=layouts[b].find(l=>l.i===w.id);if(l){style[`--${b}-x`]=l.x+1;style[`--${b}-y`]=l.y+1;style[`--${b}-w`]=l.w;style[`--${b}-h`]=l.h;}}return <div key={w.id} className="bento-cell" style={style as CSSProperties}>{render(w)}</div>;})}</div>}
-  </main><footer className="site-footer"><span>© {new Date().getFullYear()} {content.profile.name||'Portfolio'}<span className="footer-separator">/</span>{words.footer}</span><div><button className="effects-button" onClick={()=>setLow(!low)} aria-pressed={low}><SlidersHorizontal size={13}/>{locale==='ru'?'Меньше эффектов':'Low effects'}</button><a href="/admin" className="owner-link">{locale==='ru'?'Владельцу':'Owner'}</a><span className="mono">v1.0</span></div></footer>
- </div></>;
+ const widgets=useMemo(()=>content.widgets.filter(w=>w.visible),[content.widgets]);
+ const base=useMemo(()=>visualLayouts(content.layouts,widgets,{noCover:!content.projects.some(project=>project.published&&project.cover),githubOff:!content.settings.githubUsername}),[content.layouts,content.projects,content.settings.githubUsername,widgets]);
+ const [locale,setLocale]=useState(initialLocale);
+ const [editing,setEditing]=useState(false);
+ const [layouts,setLayouts]=useState(base);
+ const [bp,setBp]=useState<Breakpoint>('lg');
+ const [notice,setNotice]=useState('');
+ const [low,setLow]=useState(false);
+ const [selected,setSelected]=useState<Project|null>(null);
+ const [activeNav,setActiveNav]=useState('all');
+ const [ready,setReady]=useState(false);
+ const [intro,setIntro]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setIntro(false),500);return()=>clearTimeout(timer);},[]);
+ const press=useRef<{timer:ReturnType<typeof setTimeout>;x:number;y:number}|null>(null);
+ const words=t(locale);
+ const layoutId=`${publishedId}:visual-2`;
+ useEffect(()=>{
+  if(!preview)try{
+   const result=readLocalLayout(localStorage.getItem(LOCAL_LAYOUT_KEY),layoutId,base,widgets);
+   setLayouts(result.layouts);
+   if(result.outdated)setNotice(words.newLayout);
+  }catch{}
+  setReady(true);
+ },[layoutId,base,widgets,preview,words.newLayout]);
+ useEffect(()=>{
+  if(/Chrome|Chromium|Edg/.test(navigator.userAgent))document.documentElement.classList.add('svg-optics');
+  else document.documentElement.classList.add('glass-css-fallback');
+  const query=matchMedia('(max-width:699px)');
+  const update=()=>setBp(window.innerWidth>=1100?'lg':query.matches?'sm':'md');
+  update();window.addEventListener('resize',update);
+  return()=>window.removeEventListener('resize',update);
+ },[]);
+ useEffect(()=>{const root=document.documentElement;root.lang=locale;},[locale]);
+ useEffect(()=>()=>{if(press.current)clearTimeout(press.current.timer);},[]);
+ function save(next:Layouts){
+  const normalized=normalizeLayouts(next,widgets);setLayouts(normalized);
+  if(!preview)try{localStorage.setItem(LOCAL_LAYOUT_KEY,serializeLayout(normalized,layoutId));}catch{setNotice(locale==='ru'?'Браузер не разрешил сохранить сетку.':'Your browser could not save the layout.');}
+ }
+ function reset(){setLayouts(base);try{localStorage.removeItem(LOCAL_LAYOUT_KEY);}catch{}setNotice('');}
+ function size(widget:Widget,direction:-1|1){const next=structuredClone(layouts);const item=next[bp].find(l=>l.i===widget.id);if(item){item.h=Math.max(2,Math.min(12,item.h+direction));save(next);}}
+ function cancelPress(){if(press.current)clearTimeout(press.current.timer);press.current=null;}
+ function longPress(event:PointerEvent){
+  if(editing||event.pointerType!=='touch'||(event.target as HTMLElement).closest('a,button,input'))return;
+  cancelPress();
+  press.current={x:event.clientX,y:event.clientY,timer:setTimeout(()=>{setEditing(true);navigator.vibrate?.(12);press.current=null;},450)};
+ }
+ const render=(widget:Widget)=><WidgetShell widget={widget} locale={locale} editing={editing} onMove={direction=>save(reorderLayout(layouts,widget.id,direction,bp))} onSize={direction=>size(widget,direction)}><Renderer widget={widget} content={content} locale={locale} github={github} preview={preview} onProject={editing?undefined:setSelected}/></WidgetShell>;
+ function language(){const next=locale==='ru'?'en':'ru';setLocale(next);const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(null,'',url);}
+ function navigate(target:string){setActiveNav(target);if(target==='all')window.scrollTo({top:0,behavior:'smooth'});else document.querySelector(`[data-widget-type="${target}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});}
+ return <LazyMotion features={features}><MotionConfig reducedMotion={content.settings.motion?'user':'always'} transition={spring}><LayoutGroup id="dashboard">
+  <div data-ready={ready} className={`site visual-dashboard accent-${content.settings.accent} glass-${low?'low':content.settings.glass} density-${content.settings.density} ${editing?'is-editing':''} ${intro?'intro-active':''} ${!content.settings.motion?'motion-off':''}`}>
+   <a className="skip-link" href="#dashboard">{locale==='ru'?'Перейти к содержимому':'Skip to content'}</a>
+   <header className="site-header"><Link className="brand" href={`/?lang=${locale}`} aria-label={locale==='ru'?'Главная':'Home'}><span className="brand-monogram">{content.profile.name?.trim().slice(0,1)||'p'}<i/></span><span>{content.profile.name||'Portfolio'}</span></Link><div className="header-actions"><button className="language-button" onClick={language} aria-label={locale==='ru'?'Switch to English':'Переключить на русский'}>{locale.toUpperCase()}</button><GlassSurface variant="button" className="header-surface"><m.button whileTap={{scale:.96}} className="header-button icon-button" aria-label={editing?words.done:words.customize} aria-pressed={editing} onClick={()=>setEditing(!editing)}>{editing?<Check size={18}/>:<LayoutGrid size={18}/>}</m.button></GlassSurface></div></header>
+   {(preview||demo)&&<div className="preview-banner">{preview?words.preview:locale==='ru'?'Демонстрационные данные':'Demonstration content'}{preview&&<Link href="/admin">← {locale==='ru'?'В редактор':'Back to editor'}</Link>}</div>}
+   <main id="dashboard" onPointerDown={longPress} onPointerUp={cancelPress} onPointerCancel={cancelPress} onPointerMove={event=>{if(press.current&&Math.hypot(event.clientX-press.current.x,event.clientY-press.current.y)>8)cancelPress();}} onContextMenu={event=>{if(editing||press.current)event.preventDefault();}}>
+    {editing?<GridEditor layouts={layouts} widgets={widgets} onChange={save} breakpoint={bp} renderWidget={render}/>:<div className="bento-grid">{widgets.map((widget,index)=>{
+     const style:Record<string,string|number>={};
+     for(const b of ['lg','md','sm'] as const){const item=layouts[b].find(l=>l.i===widget.id);if(item){style[`--${b}-x`]=item.x+1;style[`--${b}-y`]=item.y+1;style[`--${b}-w`]=item.w;style[`--${b}-h`]=item.h;}}
+     return <div key={widget.id} className="bento-cell" data-widget-type={widget.type} style={style as CSSProperties}><m.div className="widget-motion" initial={false} animate={{opacity:1,y:0}} transition={{...spring,delay:Math.min(index*.035,.16)}}>{render(widget)}</m.div></div>;
+    })}</div>}
+   </main>
+   <footer className="site-footer"><span>© {new Date().getFullYear()} {content.profile.name||'Portfolio'}</span><button className="effects-button" onClick={()=>setLow(!low)} aria-pressed={low}><SlidersHorizontal size={13}/>{locale==='ru'?'Меньше эффектов':'Low effects'}</button><a href="/admin">{locale==='ru'?'Владельцу':'Owner'}</a></footer>
+   <div className="floating-controls"><AnimatePresence mode="wait">{editing?<m.div key="edit" className="floating-toolbar-wrap" initial={{opacity:0,y:12,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:12,scale:.96}}><GlassSurface variant="toolbar" className="edit-toolbar" optical><span className="edit-indicator"><i/>{locale==='ru'?'Ваша сетка':'Your layout'}</span><button className="icon-button" onClick={reset} aria-label={words.reset}><RotateCcw size={17}/></button><button className="button primary" onClick={()=>setEditing(false)} aria-label={words.done}><Check size={17}/>{words.done}</button></GlassSurface></m.div>:<m.div key="nav" initial={false} animate={{opacity:1,y:0}} exit={{opacity:0,y:12}}><GlassSurface as="nav" variant="toolbar" className="floating-nav" aria-label={locale==='ru'?'Навигация по портфолио':'Portfolio navigation'} optical>{[{id:'all',label:locale==='ru'?'Все виджеты':'All widgets',Icon:LayoutGrid},{id:'projects',label:words.projects,Icon:Folder},{id:'github',label:'GitHub',Icon:Github},{id:'contact',label:words.contact,Icon:Mail}].filter(({id})=>id==='all'||widgets.some(widget=>widget.type===id)).map(({id,label,Icon})=><button key={id} onClick={()=>navigate(id)} aria-label={label} aria-pressed={activeNav===id}>{activeNav===id&&<m.span layoutId="nav-pill" className="nav-pill"/>}<Icon size={20} strokeWidth={1.6}/></button>)}</GlassSurface></m.div>}</AnimatePresence></div>
+   <AnimatePresence>{notice&&ready&&<m.div className="notice-toast" role="status" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:8}}><GlassSurface variant="panel">{notice}<button onClick={()=>setNotice('')} aria-label={locale==='ru'?'Закрыть уведомление':'Dismiss notification'}>×</button></GlassSurface></m.div>}</AnimatePresence>
+   <AnimatePresence>{selected&&<ProjectDialog key={selected.id} project={selected} locale={locale} preview={preview} onClose={()=>setSelected(null)}/>}</AnimatePresence>
+  </div>
+ </LayoutGroup></MotionConfig></LazyMotion>;
 }

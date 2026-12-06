@@ -1,14 +1,39 @@
+'use client';
 import type {ReactNode} from 'react';
-import {GripHorizontal,ArrowUp,ArrowDown,Minus,Plus} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import {useAnimate} from 'motion/react';
+import {GripHorizontal,ArrowUp,ArrowDown,Minus,Plus,Accessibility} from 'lucide-react';
 import {widgetIcons} from '@/components/ui/Icon';
+import {GlassSurface} from '@/components/ui/GlassSurface';
 import type {Widget,Locale} from '@/lib/shared/schema';
 import {registry} from '@/lib/shared/registry';
 import {t} from '@/lib/shared/i18n';
+
 export function WidgetShell({widget,locale,children,editing=false,onMove,onSize}:{widget:Widget;locale:Locale;children:ReactNode;editing?:boolean;onMove?:(direction:-1|1)=>void;onSize?:(direction:-1|1)=>void}){
- const Icon=widgetIcons[widget.type]; const words=t(locale);
- return <article className={`widget glass widget-${widget.type}`} aria-label={widget.title||registry[widget.type][locale]} id={widget.type==='contact'?'contact':undefined}>
-  <div className="widget-label"><span><Icon size={15} strokeWidth={1.6}/>{widget.title||registry[widget.type][locale]}</span>{editing?<span className="drag-handle" aria-hidden="true"><GripHorizontal size={20}/></span>:<span className="card-index">{widget.type==='profile'?'01':widget.type==='projects'?'02':widget.type==='stack'?'03':widget.type==='github'?'04':widget.type==='clock'?'05':'06'}</span>}</div>
-  <div className="widget-body">{children}</div>
-  {editing&&<div className="widget-tools"><button type="button" title={words.up} aria-label={`${words.up}: ${widget.title||registry[widget.type][locale]}`} onClick={()=>onMove?.(-1)}><ArrowUp size={15}/></button><button type="button" title={words.down} aria-label={`${words.down}: ${widget.title||registry[widget.type][locale]}`} onClick={()=>onMove?.(1)}><ArrowDown size={15}/></button><span>{words.size}</span><button type="button" aria-label={`${words.size} −`} onClick={()=>onSize?.(-1)}><Minus size={15}/></button><button type="button" aria-label={`${words.size} +`} onClick={()=>onSize?.(1)}><Plus size={15}/></button></div>}
- </article>;
+ const Icon=widgetIcons[widget.type];
+ const words=t(locale);
+ const [controls,setControls]=useState(false);
+ const [body,animate]=useAnimate<HTMLDivElement>();
+ const tier=useRef('');
+ useEffect(()=>{
+  const element=body.current;
+  if(!element||typeof ResizeObserver==='undefined')return;
+  const observer=new ResizeObserver(([entry])=>{
+   const next=`${entry.contentRect.width<240?'narrow':'wide'}-${entry.contentRect.height<140?'short':'tall'}`;
+   if(tier.current&&tier.current!==next&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!element.closest('.glass-low,.motion-off'))void animate(element,{opacity:[.55,1],y:[3,0]},{duration:.16});
+   tier.current=next;
+  });
+  observer.observe(element);
+  return()=>observer.disconnect();
+ },[body,animate]);
+ return <GlassSurface as="article" className={`widget widget-${widget.type} size-${widget.size}`} aria-label={widget.title||registry[widget.type][locale]} id={widget.type==='contact'?'contact':undefined}>
+  <header className={`widget-label ${editing?'drag-handle':''}`}><span><Icon size={15} strokeWidth={1.6}/>{widget.title||registry[widget.type][locale]}</span>{editing&&<GripHorizontal size={19} aria-hidden="true"/>}</header>
+  <div ref={body} className="widget-body">{children}</div>
+  {editing&&<><button className="accessibility-toggle" aria-label={locale==='ru'?'Управление с клавиатуры':'Keyboard controls'} aria-expanded={controls} onClick={()=>setControls(!controls)}><Accessibility size={14}/></button><div className={`widget-tools ${controls?'open':''}`} aria-label={locale==='ru'?'Доступное управление':'Accessible controls'}>
+   <button type="button" title={words.up} aria-label={`${words.up}: ${widget.title||registry[widget.type][locale]}`} onClick={()=>onMove?.(-1)}><ArrowUp size={14}/></button>
+   <button type="button" title={words.down} aria-label={`${words.down}: ${widget.title||registry[widget.type][locale]}`} onClick={()=>onMove?.(1)}><ArrowDown size={14}/></button>
+   <button type="button" aria-label={`${words.size} −`} onClick={()=>onSize?.(-1)}><Minus size={14}/></button>
+   <button type="button" aria-label={`${words.size} +`} onClick={()=>onSize?.(1)}><Plus size={14}/></button>
+  </div></>}
+ </GlassSurface>;
 }

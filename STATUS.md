@@ -15,6 +15,8 @@
 
 ## Сейчас
 - Dev :3100, DATA_DIR=.local/visual-data, DEMO_MODE=true. Production пока на прежнем дизайне.
-- npm run check прошёл до последних мелких правок. Публичные8 E2E в процессе, результаты /tmp/visual-tests.log.
+- Сборка прошла. 30 unit/integration тестов прошли. Все8 Chromium E2E покрыты (7 общим прогоном, исправленная клавиатурная перестановка отдельно). WebKit прошёл7ширин, drag и modal на изолированном HTTPS. Firefox/скриншоты/owner workflow ещё в процессе.
 - План и критерии docs/VISUAL_ROADMAP.md. После тестов переснять after7ширин и проверить глазами, затем build/owner workflow/performance/релиз.
 - Не считать визуальную приёмку пройденной до touch, modal/focus и скриншотов. Реальные Safari/iOS, GPU60FPS не заявлены.
+
+QA теперь запускается `node scripts/run-visual-release.mjs` после build. Временная база и локальный HTTPS на3143, сертификат только для QA. CSP production не изменён. До этого WebKit корректно блокировал HTTP-ресурсы из-за upgrade-insecure-requests. Текущий лог /tmp/visual-https-qa.log. Production пока на ef65802.

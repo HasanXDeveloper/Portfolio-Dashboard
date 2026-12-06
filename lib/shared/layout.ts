@@ -23,7 +23,10 @@ export function serializeLayout(layouts:Layouts,publishedId:string){return JSON.
 export function reorderLayout(layouts:Layouts,id:string,direction:-1|1,bp:Breakpoint):Layouts{
  const next=structuredClone(layouts);const sorted=[...next[bp]].sort((a,b)=>a.y-b.y||a.x-b.x); const index=sorted.findIndex(l=>l.i===id); const other=index+direction;
  if(index<0||other<0||other>=sorted.length)return layouts;
- [sorted[index],sorted[other]]=[sorted[other],sorted[index]];
+ const targetRow=sorted[other].y;
+ const insertion=direction===-1?sorted.findIndex(item=>item.y===targetRow):sorted.findLastIndex(item=>item.y===targetRow);
+ const [moving]=sorted.splice(index,1);
+ sorted.splice(insertion,0,moving);
  // Pack the reordered cards into rows at their existing widths. A keyboard move
  // should keep a desktop dashboard in columns and preserve mobile size choices.
  let x = 0;
