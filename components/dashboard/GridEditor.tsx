@@ -1,0 +1,46 @@
+'use client';
+
+import {useMemo, type ReactNode} from 'react';
+import {GridLayout, useContainerWidth, type Layout} from 'react-grid-layout';
+import {columns, type Breakpoint} from '@/lib/shared/layout';
+import type {Layouts, Widget} from '@/lib/shared/schema';
+import 'react-grid-layout/css/styles.css';
+import 'react-resizable/css/styles.css';
+
+interface Props {
+  layouts: Layouts;
+  widgets: Widget[];
+  breakpoint: Breakpoint;
+  onChange: (layouts: Layouts) => void;
+  renderWidget: (widget: Widget) => ReactNode;
+  onBreakpoint?: (breakpoint: Breakpoint) => void;
+}
+
+export default function GridEditor({layouts, widgets, breakpoint, onChange, renderWidget}: Props) {
+  const {width, containerRef, mounted} = useContainerWidth({measureBeforeMount: true});
+  const layout = useMemo(() => layouts[breakpoint].map(item => ({
+    ...item, minW: 1, minH: 2, maxW: columns[breakpoint], maxH: 12,
+  })), [layouts, breakpoint]);
+
+  function save(finalLayout: Layout) {
+    const positions = finalLayout.map(({i, x, y, w, h}) => ({i, x, y, w, h}));
+    onChange({...layouts, [breakpoint]: positions});
+  }
+
+  const mobile = breakpoint === 'sm';
+  const gap = mobile ? 12 : 16;
+  return <div ref={containerRef} className="grid-editor">
+    {mounted && <GridLayout
+      key={breakpoint}
+      width={width}
+      gridConfig={{cols: columns[breakpoint], rowHeight: 56, margin: [gap, gap], containerPadding: [0, 0]}}
+      layout={layout}
+      dragConfig={{enabled: !mobile, handle: '.drag-handle', bounded: true}}
+      resizeConfig={{enabled: !mobile, handles: ['se']}}
+      onDragStop={save}
+      onResizeStop={save}
+    >
+      {widgets.map(widget => <div key={widget.id}>{renderWidget(widget)}</div>)}
+    </GridLayout>}
+  </div>;
+}

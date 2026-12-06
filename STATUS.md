@@ -1,4 +1,16 @@
 # Status
-Verified the owner data layer on 2026-12-06. All 28 schema, database, authentication, upload, publish/rollback and integration tests passed against temporary databases. CLI backup/restore passed SQLite integrity checks. Rollback preserves the private working draft and invalidates stale revisions. Original SPEC.md is on GitHub (da6ac89).
+Рабочая ветка `feature/portfolio-dashboard`. Следующая сессия начинает здесь.
 
-In progress: production build and browser tests of the owner workflow and responsive grid. No production service or owner is configured. Next: verify conflict handling and publish/rollback from the browser, record screenshots and the tested revision, then complete release verification. See ROADMAP.md for remaining stages.
+## Проверено 2026-12-06
+- Исходное ТЗ сохранено без изменений. Коммит `da6ac89` доступен в GitHub; локальный `ca0a33e` содержит серверную часть и её тесты.
+- 28 тестов прошли на временных БД: схемы, auth/CSRF, конфликты ревизий, проверка изображений, кеш GitHub, публикация и откат. Проверено восстановление отдельной резервной копии и целостность SQLite.
+- Standalone-сборка запускается из отдельного каталога со своими модулями. `node scripts/run-owner-e2e.mjs` прошёл в Chromium с временным владельцем и отдельным гостевым контекстом.
+- Сценарий через UI: вход, редактирование проекта и виджета, приватный preview, публикация, открытие проекта гостем и reload, конфликт двух вкладок, удаление в черновике, повторная публикация/откат, выход и отказ API без сессии. Откат сохраняет неопубликованные изменения и скрытый email.
+- Проверены drag/resize, кнопки на телефоне, локальное сохранение и reset. См. `docs/visual-checks.md` и `tests/public.spec.ts`.
+
+- `npm run check` завершился успешно (две рекомендации ESLint о навигации). Все 6 публичных E2E прошли в Chromium, включая прямую ссылку на проект и перезагрузку.
+
+## Дальше
+1. Завершить визуальную и performance-проверку по SPEC §11/15, записать реальные замеры в PERFORMANCE.md, обновить скриншоты. Реальные Safari/iOS, Edge, полевые метрики не проверены.
+2. Сверить ROADMAP и итоги проверок. Отправить локальные коммиты в GitHub при наличии write-доступа. Обычный HTTPS push на VPS ранее вернул отказ: отсутствует учётная запись Git. Изменения веток выполнять fast-forward.
+3. Выпустить на VPS по `deploy/README.md`. Создать учётную запись владельца через CLI, секрет хранить вне Git. Проверить текущие DNS x0vpn.xyz, Caddy HTTPS, `/admin` и `/api/health` снаружи. По последней проверке apex и www уже указывали на VPS. Production-деплой пока не выполнялся.

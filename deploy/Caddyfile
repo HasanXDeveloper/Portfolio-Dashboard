@@ -1,0 +1,18 @@
+# Include this block from an existing Caddyfile; preserve unrelated sites.
+x0vpn.xyz {
+	encode zstd gzip
+	request_body {
+		max_size 12MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+www.x0vpn.xyz {
+	redir https://x0vpn.xyz{uri} permanent
+}
