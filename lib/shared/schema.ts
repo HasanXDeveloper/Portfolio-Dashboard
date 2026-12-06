@@ -22,11 +22,12 @@ export const widgetSchema = z.object({
 });
 export const layoutItemSchema = z.object({ i: z.string().max(80), x:z.number().int().min(0).max(11), y:z.number().int().min(0).max(1000), w:z.number().int().min(1).max(12), h:z.number().int().min(2).max(12) });
 export const layoutsSchema = z.object({lg:z.array(layoutItemSchema).max(30), md:z.array(layoutItemSchema).max(30), sm:z.array(layoutItemSchema).max(30)});
+export const backgroundSchema=z.object({style:z.enum(['veil','rays','off']),intensity:z.number().min(.1).max(1),speed:z.number().min(0).max(1),interactive:z.boolean()}).default({style:'veil',intensity:.7,speed:.18,interactive:true});
 export const contentSchema = z.object({
   schemaVersion: z.literal(1),
   profile: z.object({name:text(100), role:text(160), bio:text(2000), avatar:mediaPath, avatarAlt:text(200), location:text(100), availability:text(140), email:text(200).refine(v=>!v || z.email().safeParse(v).success,'Некорректный email'), showEmail:z.boolean(), links:z.array(link).max(15)}),
   projects:z.array(projectSchema).max(100), widgets:z.array(widgetSchema).max(30), layouts:layoutsSchema,
-  settings:z.object({language:z.enum(['ru','en']), title:text(160), description:text(300), accent:z.enum(['mint','blue','violet','amber']), glass:z.enum(['low','medium','high']), density:z.enum(['comfortable','compact']), motion:z.boolean(), githubUsername:z.string().max(39).regex(/^$|^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/)}),
+  settings:z.object({background:backgroundSchema,language:z.enum(['ru','en']), title:text(160), description:text(300), accent:z.enum(['mint','blue','violet','amber']), glass:z.enum(['low','medium','high']), density:z.enum(['comfortable','compact']), motion:z.boolean(), githubUsername:z.string().max(39).regex(/^$|^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/)}),
 }).superRefine((v,ctx)=>{
   const unique=(values:string[],path:string)=>{if(new Set(values).size!==values.length)ctx.addIssue({code:'custom',message:'Значения должны быть уникальными',path:[path]});};
   unique(v.projects.map(p=>p.id),'projects'); unique(v.projects.map(p=>p.slug),'projects'); unique(v.widgets.map(w=>w.id),'widgets');

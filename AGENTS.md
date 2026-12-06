@@ -7,7 +7,9 @@
 - lib/server: SQLite, authentication, snapshots, uploads, integration caching. Never import into client components.
 - components/dashboard + widgets: public UI; app/admin + components/admin: owner tools.
 - One WidgetShell, one registry, one layout engine, one app/globals.css token source.
-- Background #000; transparent bounded glass, local highlights, system typography, Lucide icons.
+- Before creating/changing visual components, first search proven implementations: reactbits.dev, 21st.dev, magicui.design, ui.aceternity.com, motion-primitives.com, motion.dev, codepen.io, tympanus.net/codrops, uiverse.io, hover.dev, awwwards.com, github.com. Inspect actual source/demo and component license; use/adapt the best suitable solution, not just descriptions. Retain required notices; gallery inspiration alone grants no code license. This is a persistent project rule.
+- Batch visual work into substantial coherent stages; one targeted acceptance pass per stage. Do not rebuild after CSS edits, repeat unchanged checks, or spawn agents without objective need.
+- Background predominantly #000 with restrained live light; transparent bounded glass, local highlights, system typography, Lucide icons.
 - Motion respects reduced-motion; low-effects mode and CSS fallback. No arbitrary HTML/JS/iframe.
 - Draft writes use revision checks; publish atomically creates validated public DTO; retain five versions.
 - Authentication on every private handler, HttpOnly sessions, origin/CSRF checks, bounded bodies and uploads.

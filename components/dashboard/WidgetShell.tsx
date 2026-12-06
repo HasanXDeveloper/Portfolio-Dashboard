@@ -26,7 +26,7 @@ export function WidgetShell({widget,locale,children,editing=false,onMove,onSize}
   observer.observe(element);
   return()=>observer.disconnect();
  },[body,animate]);
- return <GlassSurface as="article" className={`widget widget-${widget.type} size-${widget.size} ${widget.title?'has-title':''}`} aria-label={widget.title||registry[widget.type][locale]} id={widget.type==='contact'?'contact':undefined}>
+ return <GlassSurface as="article" optical={widget.type==='profile'} className={`widget widget-${widget.type} size-${widget.size} ${widget.title?'has-title':''}`} aria-label={widget.title||registry[widget.type][locale]} id={widget.type==='contact'?'contact':undefined}>
   <header className={`widget-label ${editing?'drag-handle':''}`}><span><Icon size={15} strokeWidth={1.6}/>{widget.title||registry[widget.type][locale]}</span>{editing&&<GripHorizontal size={19} aria-hidden="true"/>}</header>
   <div ref={body} className="widget-body">{children}</div>
   {editing&&<><button className="accessibility-toggle" aria-label={locale==='ru'?'Управление с клавиатуры':'Keyboard controls'} aria-expanded={controls} onClick={()=>setControls(!controls)}><Accessibility size={14}/></button><div className={`widget-tools ${controls?'open':''}`} aria-label={locale==='ru'?'Доступное управление':'Accessible controls'}>

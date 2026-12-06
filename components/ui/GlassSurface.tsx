@@ -19,7 +19,10 @@ export function GlassSurface({as:Element='div',children,className='',variant='ca
    const rect=surface.current.getBoundingClientRect();
    surface.current.style.setProperty('--pointer-x',`${((event.clientX-rect.left)/rect.width)*100}%`);
    surface.current.style.setProperty('--pointer-y',`${((event.clientY-rect.top)/rect.height)*100}%`);
-  }}>
+   surface.current.style.setProperty('--tilt-x',`${((event.clientY-rect.top)/rect.height-.5)*-10}deg`);
+   surface.current.style.setProperty('--tilt-y',`${((event.clientX-rect.left)/rect.width-.5)*14}deg`);
+  }} onPointerLeave={event=>{props.onPointerLeave?.(event);surface.current?.style.setProperty('--tilt-x','0deg');surface.current?.style.setProperty('--tilt-y','0deg');}}>
+  <span className="surface-light" aria-hidden="true"/>
   {optical&&<span className="liquid-glass__refraction" aria-hidden="true"/>}
   <div className="liquid-glass__content">{children}</div>
  </Element>;

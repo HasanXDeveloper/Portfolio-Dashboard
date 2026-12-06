@@ -37,3 +37,7 @@ No claim of an exact reproduction of Apple's system Liquid Glass is made. Apple 
 - **Shared-element interaction reference** is [Motion-Primitives Morphing Dialog](https://github.com/ibelick/motion-primitives/blob/main/components/core/morphing-dialog.tsx), [MIT](https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md). The site's implementation uses the existing Motion dependency and preserves independent project URLs.
 
 React Bits sources were evaluated, including GlassSurface, FluidGlass, GlassIcons, GlareHover and Orb at commit `5427a69`. Their current license is MIT + Commons Clause, not plain MIT. No React Bits implementation is bundled. simple-liquid-glass, CodePen, 21st, Magic UI, Aceternity and Codrops were research references; their implementations/assets are not bundled. Browser-demo access failures are recorded in the research document.
+
+## Atmosphere and interaction update
+- Paper Shaders, Lost Coast Labs Inc., `@paper-design/shaders`0.0.84, Apache-2.0. MeshGradient/GodRays and ShaderMount used directly; uniform mappings adapted from official React adapters. Full LICENSE/NOTICE: components/ui/licenses/PAPER_SHADERS_{LICENSE,NOTICE}. https://github.com/paper-design/shaders
+- Magnetic component adapted from ibelick/motion-primitives (MIT,2024). Local pointer events and reduced-effects guards replace upstream global listeners. License: components/ui/licenses/MOTION_PRIMITIVES_LICENSE. https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx

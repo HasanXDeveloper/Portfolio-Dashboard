@@ -1,28 +1,28 @@
 # Status
-2026-12-06. Ветка feature/portfolio-dashboard. Визуальный рефакторинг.
+2026-12-06. Ветка feature/portfolio-dashboard. Этап живого фона и взаимодействий завершён, готов к выпуску.
 
-## Production
-- https://x0vpn.xyz, systemd portfolio + Caddy active. Выпуск3fb7948 установлен18:48UTC, постоянные данные /var/lib/portfolio сохранены. Owner ещё не опубликовал профиль; демонстрационные данные не загружались.
-- Release /srv/portfolio/releases/20261206T184804Z-3fb7948. Backup /var/backups/portfolio/portfolio-20261206T184804Z.tar.gz (+sha256). Предыдущие рабочие releases74c6491/fe72a13 сохранены для отката.
+## Production / доступ
+- https://x0vpn.xyz, portfolio+Caddy active. Пока установлен3fb7948: /srv/portfolio/releases/20261206T184804Z-3fb7948. Backup /var/backups/portfolio/portfolio-20261206T184804Z.tar.gz. Persistent data /var/lib/portfolio сохранены; owner ещё не публиковал профиль.
 - Владелец owner; пароль /etc/portfolio/owner-password (600). Backend/API/SQLite/auth/media/publish не переписаны.
-- Origin https://github.com/HasanXDeveloper/Portfolio-Dashboard.git. Push74c6491 отклонён: could not read Username; connector GitHub отсутствует. Коммиты только локально.
+- GitHub HTTPS push ранее отклонён из-за отсутствия авторизации; gh и GitHub connector отсутствуют. Все коммиты локальны. Не force push и не искать секреты.
 
-## Завершено
-- 3c02565: исходники, лицензии, baseline7ширин. 41b1939: GlassSurface, компактные сетки, Motion, drag/touch/resize, project dialog.
-- 74c6491: оптимизация editing, большой Tech Stack с категориями, общий alertdialog админки, исправления обложки/авторского заголовка; финальная визуальная приёмка.
-- 3fb7948: исправлены доступные имена часов/шапки после Lighthouse, check и build прошли. Live RU/EN/reduced-motion/focus E2E passed11.2с. Повторный Lighthouse Accessibility100, failing audits нет.
-- Документы docs/VISUAL_RESEARCH.md, VISUAL_ROADMAP.md, VISUAL_ACCEPTANCE.md, PERFORMANCE.md. До/после7ширин docs/screenshots/refactor-{before,after}; отдельные fixture screenshots. Гостевые traces docs/interactions.
+## Новый этап
+- AGENTS.md: постоянное правило сначала изучать готовые реализации/исходники/лицензии на12каталогах, пакетная разработка без избыточных повторных проверок.
+- Paper Shaders0.0.84 Apache-2.0, zero deps: один ленивый WebGL2 фон (veil/rays/off), pixel budget170k/420k, low-power, pointer parallax, pause editing/hidden/IO. Reduced motion/transparency/low effects не создают canvas. LICENSE/NOTICE доступны в репозитории и public/licenses.
+- Валидируемые background settings с defaults для legacy snapshots, без миграции БД. Настройки и настоящий preview в админке, прежний save/publish workflow.
+- Motion Primitives MIT Magnetic, dock hover/press/tooltip, language flip, save feedback после реальной localStorage write, стеклянные rim highlights/parallax профиля и word-mask intro.
+- Clock minute/day-night orbit, выбираемые месяцы GitHub только по cached data, cinematic projects/status, tech hover, server status signals, vinyl/timeline/contact refinements. Без fake данных в production.
+- Удалён старый декоративный sample админки. Исправлены GitHub digits/caption/flex, WebKit inline-grid digits, корневой viewport overflow compositor-слоя. Лучи дожидаются image.decode; async mount отменяется/освобождается.
 
-## Проверено
-- 30 unit/integration тестов, check, production build. Один прежний lint warning о location.assign при скачивании архива.
-- Chromium public E2E/keyboard; финальный CDP touch hold/drag/resize/reload/scroll + project focus/Escape/deep link:2passed.
-- Полный owner E2E: passed59.1с, CRUD/preview/publish/conflict/rollback/logout/high/compact, только временная БД.
-- Chromium/WebKit/Firefox на375/390/430/768/1024/1440/1920, mouse drag/modal/stack filter/Tokyo: без overflow/JS ошибок.
-- Live read-only smoke:7ширин, health200, private API401, login доступен, JS ошибок нет.
-- Lighthouse74c6491: Performance57, Accessibility96, BP96, SEO66, LCP2.3с, TBT11070мс, CLS0; медленный CPU VPS, цель90+ не достигнута. Chromium drag median16.7мс/p9566.6мс,4longtasks; стабильные60FPS не заявлены.
-- Реальные Safari/iPhone/аппаратныйGPU не проверены. Linux WebKit не заменяет устройство.
+## Проверки
+- Check прошёл (один прежний lint warning download location.assign),32unit/integration tests passed. Финальный production build exit0: /tmp/atmosphere-webkit-build.log.
+- Chromium7ширин375/390/430/768/1024/1440/1920,1canvas/pixel budget, low/reduced, chart; затем оба шейдера и owner save/publish/preview/off прошли на disposable HTTPS БД.
+- WebKit390: renderer=webgl, overflow отсутствует, JS ошибок нет. /tmp/atmosphere-qa-accept.log.
+- CDP touch hold/drag/resize/reload/native scroll passed48.8с. Project focus/Escape/deep-link passed13.2с в reduced-motion, отдельно от software WebGL нагрузки. /tmp/atmosphere-project-qa.log.
+- Физические Safari/iPhone/аппаратныеFPS не проверены. Lighthouse после этого этапа не запускался; прежний Performance57 нельзя приписывать новому выпуску.
+- Артефакты docs/screenshots/atmosphere; решения docs/ATMOSPHERE_RELEASE.md и VISUAL_RESEARCH.md. Mock GitHub только в явно помеченной защищённой временной fixture; production данные не заменяются.
 
-## Осталось / продолжение
-1. GitHub push требует авторизации в среде. Не создавать другой репозиторий и не force push; отправить feature/portfolio-dashboard после восстановления доступа.
-2. Цель Performance90+ не достигнута: дальнейшая работа по профилю TBT/гидратации, без переписывания стабильного backend. Не запускать измерения параллельно сборке/браузерам.
-3. Проверка на физическом iPhone/Safari и аппаратномGPU. Владельцу заполнить и опубликовать реальные данные через /admin.
+## Сейчас / далее
+1. Commit и deploy/install-release.sh (backup включён), короткий live smoke390/1440: node scripts/smoke-atmosphere-live.mjs.
+2. Обновить release/backup в этом файле, финальный docs commit; push при доступной GitHub авторизации, иначе явно сообщить блокер.
+3. Последующая отдельная работа: аппаратные Safari/iOS и performance measurement. Не повторять глобальный анализ backend.

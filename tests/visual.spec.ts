@@ -50,6 +50,8 @@ test('mobile long press, real touch drag, resize and persistence',async({browser
 });
 test('project morph dialog traps focus, closes with Escape and keeps deep link',async({page})=>{
  test.setTimeout(120000);
+ // Keep this keyboard/focus check independent of software WebGL on the VPS.
+ await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/');
  await expect(page.locator('.site')).toHaveAttribute('data-ready','true');
  const link=page.locator('.project-preview').first();

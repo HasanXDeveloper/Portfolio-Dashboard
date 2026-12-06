@@ -24,3 +24,7 @@
 Linux WebKit не предоставил пригодных RAF samples; Firefox дал медиану84,18мс/p95382,8мс на программном рендеринге VPS. Это ограничивает заявления о плавности. Физические Safari/iPhone, аппаратный GPU и длительная нагрузка остаются непроверенными.
 
 Сводка с исходными числовыми значениями: [docs/performance/visual-2026-12-06.json](docs/performance/visual-2026-12-06.json). Полный Lighthouse JSON на VPS: /tmp/portfolio-lighthouse-visual.json; предыдущий: /tmp/portfolio-lighthouse-optimized.json. Воспроизведение drag: `node scripts/measure-interaction.mjs`. Визуальные проверки и traces: [docs/VISUAL_ACCEPTANCE.md](docs/VISUAL_ACCEPTANCE.md).
+
+## Этап живого фона
+
+Добавлен один лениво загружаемый Paper Shaders WebGL2 canvas: максимум170000пикселей на телефоне/420000на широком экране, minPixelRatio1, low-power context. Выбраны только два шейдера из zero-dependency пакета. Редактирование сетки, невидимая вкладка и выход из viewport останавливают движение; reduced motion/transparency и low effects полностью исключают WebGL. Pointer-параллакс использует CSS variables с объединением событий через RAF, без React state. Проверка этого этапа измеряет фактическое количество canvas и размер drawing buffer. Lighthouse и аппаратные FPS после добавления фона пока не измерены; предыдущие баллы выше относятся к74c6491/3fb7948, а не к новому выпуску.

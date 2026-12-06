@@ -19,7 +19,7 @@ export function TechStack({widget,locale}:{widget:Widget;locale:Locale}){
   <div className={`stack-list ${large?'stack-expanded':''}`}><AnimatePresence initial={false} mode="popLayout">{items.map(item=>{
    const logo=logos[item.title.toLowerCase().replace(/[^a-z]/g,'')];
    const content=<><span className="tech-mark">{logo?<img src={`/icons/${logo}.svg`} alt="" width={26} height={26}/>:<Code2 size={24} strokeWidth={1.4}/>}</span><strong>{item.title}</strong>{large&&item.detail&&<small>{item.detail}</small>}</>;
-   return <m.div layout="position" className="tech-item" key={`${item.title}-${widget.items.indexOf(item)}`} title={item.title} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.18}}>{item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" className="tech-link">{content}</a>:content}</m.div>;
+   return <m.div layout="position" className="tech-item" key={`${item.title}-${widget.items.indexOf(item)}`} title={item.title} whileHover={{y:-3,scale:1.04}} whileTap={{scale:.94}} initial={{opacity:0,y:5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.18}}>{item.url?<a href={item.url} target="_blank" rel="noopener noreferrer" className="tech-link">{content}</a>:content}</m.div>;
   })}</AnimatePresence></div>
  </div>;
 }

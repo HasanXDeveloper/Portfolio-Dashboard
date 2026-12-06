@@ -36,3 +36,11 @@ Motion-Primitives Morphing Dialog открылся, карточка EB27 был
 - [Simple Icons](https://github.com/simple-icons/simple-icons) —13 официальных SVG сохранены в `public/icons`, CC0. Не подключается runtime icon-cloud/WebGL, названия технологий остаются редактируемым контентом владельца.
 
 Внешние демо не доказывают производительность сайта. FPS и Safari/iOS проверяются отдельно на конечной интеграции. Результаты реальных устройств пока не заявляются.
+
+## Atmosphere update —2026-12-06
+
+Reviewed Paper Shaders' actual ShaderMount, MeshGradient and GodRays GLSL and official React uniform adapters. Version0.0.84 is Apache-2.0, zero runtime dependencies, tree-shakeable. Selected MeshGradient in a six-color near-black palette as flowing silk/veil and GodRays as an owner-selectable alternative. One shared lazy WebGL2 scene,170k/420k pixel budget, low-power context, paused during editing; library includes document visibility and IntersectionObserver. Reduced motion/transparency and low effects skip WebGL entirely. Actual visual results are checked in the local browser acceptance, not inferred from descriptions.
+
+React Bits Dark Veil, Silk, Light Rays, Liquid Chrome and Aurora informed the selection; current Commons-Clause sources were not copied. Paper offers permissive production-ready alternatives without pulling Three/R3F. Shader source/API: https://github.com/paper-design/shaders; runnable catalog https://shaders.paper.design/god-rays and /mesh-gradient. Existing Motion-Primitives Magnetic MIT source adapted with Motion Values and local events. Text appearance uses a restrained word-mask reveal rather than random scrambling of the owner's name.
+
+Additional catalogs reviewed: Uiverse's buttons/glass collection (community, check per-item provenance), Hover.dev (copyright/re-distribution restrictions; no code copied), Awwwards portfolio gallery (inspiration, no assumption of a code license). Previously reviewed 21st/MagicUI/Aceternity/Codrops remain references. Avoided animated conic neon borders and global rainbow gradients because they undermine the black material palette. Links: https://uiverse.io/, https://www.hover.dev/, https://www.awwwards.com/websites/portfolio/ . Awwwards web fetch was unavailable; not claimed as a tested runnable demo.
