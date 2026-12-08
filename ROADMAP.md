@@ -6,5 +6,7 @@
 - [x] E. Polish: accessibility, RU/EN, SEO, motion/fallbacks, production performance measurements. Performance90+ пока не достигнут, см. PERFORMANCE.md.
 - [ ] F. Release: CI, restore verification, documentation, production HTTPS/DNS, GitHub push.
 
-Deferred beyond MVP: weather, coding activity providers, Spotify OAuth/playback, TOTP, automatic deploys.
+Deferred beyond MVP: coding activity providers, Spotify OAuth/playback, TOTP, automatic deploys.
 Owner workflow passed against a production standalone build and temporary SQLite. Visual refactor deployed to x0vpn.xyz; seven widths, Chromium/WebKit/Firefox, mouse/touch and performance measured. Release is pending GitHub authorization/push. Real Safari/iPhone hardware remains untested. See STATUS.md and docs/VISUAL_ACCEPTANCE.md.
+
+- [x] Weather implementation: chosen New York default, owner city search, public published-only forecast, cache/backoff and S/M/L compositions. Release acceptance in docs/WEATHER_RELEASE.md.

@@ -6,6 +6,7 @@ import {LazyMotion,MotionConfig,LayoutGroup,AnimatePresence} from 'motion/react'
 import type {Content,Layouts,Locale,Widget,Project,LayoutItem} from '@/lib/shared/schema';
 import {readLocalLayout,serializeLayout,LOCAL_LAYOUT_KEY,reorderLayout,type Breakpoint} from '@/lib/shared/layout';
 import {visualLayouts} from '@/lib/shared/visual-layout';
+import {weatherWidget,type WeatherResult} from '@/lib/shared/weather';
 import {presetLayouts,sizeFor,widgetPresets} from '@/lib/shared/widget-presets';
 import {Atmosphere} from '@/components/atmosphere/Atmosphere';
 import {GlassContext} from '@/components/ui/GlassSurface';
@@ -14,8 +15,8 @@ import GridEditor from './GridEditor';
 import {Renderer,type GithubData} from '@/widgets/Renderer';
 const features=()=>import('@/lib/shared/motion-features').then(module=>module.default);
 const ProjectDialog=dynamic(()=>import('./ProjectDialog'),{ssr:false});
-export function Dashboard({content,publishedId,locale:initialLocale='ru',github,preview=false,demo=false}:{content:Content;publishedId:string;locale?:Locale;github?:GithubData|null;preview?:boolean;demo?:boolean}){
- const widgets=useMemo(()=>content.widgets.filter(widget=>widget.visible),[content.widgets]);
+export function Dashboard({content,publishedId,locale:initialLocale='ru',github,preview=false,demo=false,weather}:{content:Content;publishedId:string;locale?:Locale;github?:GithubData|null;preview?:boolean;demo?:boolean;weather?:Record<string,WeatherResult>}){
+ const widgets=useMemo(()=>content.widgets.filter(widget=>widget.visible).map(weatherWidget),[content.widgets]);
  const base=useMemo(()=>visualLayouts(content.layouts,widgets),[content.layouts,widgets]);
  const [locale,setLocale]=useState(initialLocale),[layouts,setLayouts]=useState(base),[bp,setBp]=useState<Breakpoint>('lg');
  const [ready,setReady]=useState(false),[gesture,setGesture]=useState(false),[selected,setSelected]=useState<Project|null>(null),[error,setError]=useState('');
@@ -28,9 +29,9 @@ export function Dashboard({content,publishedId,locale:initialLocale='ru',github,
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
  function save(next:Layouts){const normalized=presetLayouts(next,widgets);setLayouts(normalized);if(!preview)try{localStorage.setItem(LOCAL_LAYOUT_KEY,serializeLayout(normalized,layoutId));setError('');}catch{setError(locale==='ru'?'Не удалось сохранить расположение в браузере.':'Could not save your layout in this browser.');}}
  function language(){const next=locale==='ru'?'en':'ru';setLocale(next);const url=new URL(location.href);url.searchParams.set('lang',next);history.replaceState(null,'',url);}
- function render(widget:Widget,item?:LayoutItem){const sized={...widget,size:sizeFor(widget,item,bp)};return <WidgetShell widget={sized} locale={locale}><Renderer widget={sized} content={content} locale={locale} github={github} preview={preview} onProject={gesture?undefined:setSelected}/></WidgetShell>;}
- return <LazyMotion features={features}><MotionConfig reducedMotion="always" transition={{duration:.16}}><LayoutGroup id="dashboard"><GlassContext.Provider value={{disabled:gesture||content.settings.glass==='low',level:content.settings.glass}}>
-  <div data-ready={ready} className={`site calm-dashboard density-${content.settings.density} glass-${content.settings.glass} accent-${content.settings.accent} ${gesture?'is-manipulating':''}`}>
+ function render(widget:Widget,item?:LayoutItem){const sized={...widget,size:sizeFor(widget,item,bp)};return <WidgetShell widget={sized} locale={locale}><Renderer widget={sized} content={content} locale={locale} github={github} weather={weather?.[widget.id]} preview={preview} onProject={gesture?undefined:setSelected}/></WidgetShell>;}
+ return <LazyMotion features={features}><MotionConfig reducedMotion="always" transition={{duration:.16}}><LayoutGroup id="dashboard"><GlassContext.Provider value={{disabled:gesture||content.settings.glass==='low',level:content.settings.glass,motion:content.settings.motion}}>
+  <div onPointerDownCapture={event=>{event.currentTarget.dataset.inputMode='pointer';}} onKeyDownCapture={event=>{event.currentTarget.dataset.inputMode='keyboard';}} data-ready={ready} className={`site calm-dashboard density-${content.settings.density} glass-${content.settings.glass} accent-${content.settings.accent} ${gesture?'is-manipulating':''}`}>
    <Atmosphere settings={content.settings.background}/>
    <a className="skip-link" href="#dashboard">{locale==='ru'?'Перейти к содержимому':'Skip to content'}</a>
    <header className="site-header"><Link className="brand" href={`/?lang=${locale}`}>{content.profile.name||'Portfolio'}</Link><button className="language-button" aria-label={locale==='ru'?'RU — Switch to English':'EN — Переключить на русский'} onClick={language}>{locale.toUpperCase()}</button></header>

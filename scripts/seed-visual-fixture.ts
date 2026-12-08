@@ -1,3 +1,5 @@
+import {DEFAULT_WEATHER_LOCATION} from '../lib/shared/weather';
+import {weatherCacheKey} from '../lib/server/weather';
 import {readFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import path from 'node:path';
@@ -38,6 +40,11 @@ async function main(){
   content.layouts=normalizeLayouts(content.layouts,content.widgets);
   const data={username:'fixture-example',repoCount:6,followers:0,stars:15,sampleSize:6,repositories,updatedAt:new Date().toISOString(),status:'ok'};
   getDb().prepare('INSERT INTO integration_cache(key,data,etag,updated_at,retry_after) VALUES(?,?,?,?,0)').run('github:fixture-example',JSON.stringify({data,profile:{public_repos:6,followers:0},repos:[]}),null,Date.now());
+ }
+ if(process.env.WEATHER_FIXTURE==='true'){
+  const weather=content.widgets.find(w=>w.id==='clock')!;weather.type='weather';weather.weather={...DEFAULT_WEATHER_LOCATION};weather.title='Погода · тестовые данные';
+  const now=Date.now();const data={temperature:6,feelsLike:3,humidity:70,wind:4,code:2,isDay:true,observedAt:now,timezone:'America/New_York',high:8,low:1,hours:Array.from({length:6},(_,i)=>({time:now+i*7200000,temperature:7-i,code:i<3?2:0,isDay:i<3}))};
+  getDb().prepare('INSERT INTO integration_cache(key,data,etag,updated_at,retry_after) VALUES(?,?,NULL,?,0)').run(weatherCacheKey(weather.weather),JSON.stringify({status:'ok',city:weather.weather.city,country:weather.weather.country,updatedAt:new Date(now).toISOString(),data}),now);
  }
  const draft=saveDraft(content,getDraft().revision);publishDraft(draft.revision);
  console.log('Disposable visual fixture prepared.');

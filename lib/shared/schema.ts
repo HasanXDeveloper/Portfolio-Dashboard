@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {weatherLocationSchema} from './weather';
 
 export const safeUrl = z.string().max(2048).refine(v => { if (!v) return true; try { const u = new URL(v); return ['https:', 'http:', 'mailto:'].includes(u.protocol) && !u.username && !u.password; } catch { return false; } }, 'Используйте https://, http:// или mailto:');
 export const mediaPath = z.string().max(200).regex(/^$|^\/media\/[a-f0-9-]+\.webp$/, 'Выберите изображение из медиатеки');
@@ -11,7 +12,7 @@ export const projectSchema = z.object({
   status: z.enum(['active', 'completed', 'archived']), url: safeUrl, github: safeUrl,
   featured: z.boolean(), published: z.boolean(), date: text(40),
 });
-export const widgetTypes = ['profile', 'projects', 'stack', 'github', 'working', 'experience', 'contact', 'clock', 'status', 'music', 'custom'] as const;
+export const widgetTypes = ['profile', 'projects', 'stack', 'github', 'working', 'experience', 'contact', 'clock', 'weather', 'status', 'music', 'custom'] as const;
 export const widgetSchema = z.object({
   id: z.string().min(1).max(80).regex(/^[a-zA-Z0-9_-]+$/), type: z.enum(widgetTypes), schemaVersion: z.literal(1),
   title: text(80), visible: z.boolean(), size: z.enum(['S','M','L']),
@@ -19,6 +20,7 @@ export const widgetSchema = z.object({
   items: z.array(z.object({ title: text(150), detail: text(500), date: text(80), url: safeUrl, status: z.enum(['operational','degraded','outage']).default('operational') })).max(100),
   timezone: text(100).refine(v => { try { new Intl.DateTimeFormat('en',{timeZone:v}); return true; } catch { return false; } }, 'Укажите IANA часовой пояс'),
   hour12: z.boolean(),
+  weather:weatherLocationSchema,
 });
 export const layoutItemSchema = z.object({ i: z.string().max(80), x:z.number().int().min(0).max(11), y:z.number().int().min(0).max(1000), w:z.number().int().min(1).max(12), h:z.number().int().min(2).max(12) });
 export const layoutsSchema = z.object({lg:z.array(layoutItemSchema).max(30), md:z.array(layoutItemSchema).max(30), sm:z.array(layoutItemSchema).max(30)});

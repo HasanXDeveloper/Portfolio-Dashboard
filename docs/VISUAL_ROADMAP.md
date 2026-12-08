@@ -22,3 +22,5 @@
 ##2026-12-08: спокойные карточки-блоки
 
 Текущий визуальный этап заменяет Atmosphere: источник bilalgursen/liquid-glass, static background, direct drag и невидимые corners без edit mode/placeholder, единые presets и отдельные композиции. Реализация/проверки — CALM_BLOCKS_RELEASE.md; deployment/GitHub — STATUS.md.
+
+-2026-12-08: quieter water press response, static rim glints, darker backdrop and real New York weather S/M/L. See WEATHER_RELEASE.md for focused acceptance and source licenses.
