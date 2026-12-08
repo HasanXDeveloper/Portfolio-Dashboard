@@ -8,7 +8,7 @@ export function Projects({projects:input,size,locale,preview,onProject}:{project
  const [index,setIndex]=useState(0);
  const projects=input.filter(project=>project.published).sort((a,b)=>Number(b.featured)-Number(a.featured));
  const project=projects[index%Math.max(1,projects.length)];
- if(!project)return <div className="empty-project"><span className="empty-title">{locale==='ru'?'Следующая история — ваша':'Your next story'}</span><p>{locale==='ru'?'Опубликованные проекты появятся здесь.':'Published projects will appear here.'}</p></div>;
+ if(!project)return <div className="empty-project"><span className="empty-title">{locale==='ru'?'Нет опубликованных проектов':'No published projects'}</span></div>;
  const status={active:locale==='ru'?'В разработке':'In progress',completed:locale==='ru'?'Завершён':'Completed',archived:locale==='ru'?'Архив':'Archived'}[project.status];
  return <div className={`projects-content ${project.cover?'with-cover':'without-cover'}`}>
   <Link className="project-preview" href={`${preview?'/admin/preview':''}/projects/${project.slug}?lang=${locale}`} onClick={event=>{if(onProject&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onProject(project);}}}>

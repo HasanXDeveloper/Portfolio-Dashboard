@@ -36,3 +36,5 @@ Check/typecheck и production build прошли.31unit/integration тест п�
 Повторение после сборки: node scripts/run-calm-release.mjs. Только touch: CALM_TOUCH_ONLY=true node scripts/run-calm-release.mjs. Runner создаёт и удаляет временные БД/сертификат/сервер; production data не используется. Старые atmosphere runners относятся к предыдущему дизайну и не являются приёмкой этого выпуска.
 
 Выпускe3474c6 установлен на https://x0vpn.xyz. Live390/1440: нет overflow/старых controls/JS ошибок, health200/private API401. Backup20261208T103435Z, предыдущий3cac5e2 сохранён. Итоговые live-* снимки сделаны по viewport на реальных данных, без mock статистики и тестовых проектов.
+
+Финальная защита от нативного browser drag: dragstart изображений/ссылок отменяется внутри сетки, чтобы перетаскивалась карточка, а не image ghost. Отдельный реальный mouse-тест за11с подтвердил перенос за обложку. Пустое состояние проектов заменено нейтральным «Нет опубликованных проектов» без шаблонного слогана.

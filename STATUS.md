@@ -21,6 +21,7 @@
 - /tmp/calm-qa-shipping.log: Chromium7ширин, mouse drag, invisible handle, preset resize/reload, S/M/L compositions, real touch same-gesture hold+native scroll, project click, owner preset publication. WebKit390 passed; JS ошибок нет.
 - /tmp/calm-touch-qa.log: отдельный реальный CDP touch resize, hold/drag/reload/native scroll passed15.8с.
 - Software WebGL перегружал VPS; добавлен capability fallback (SwiftShader/llvmpipe/major caveat). Аппаратные refraction/FPS на реальном iPhone не проверены,90+/60FPS не заявлены.
+- Дополнительный native-image-ghost guard + нейтральная подпись проектов: /tmp/calm-finalize-build.log exit0, /tmp/calm-image-qa.log passed11с.
 - Live smoke390/1440 passed: no overflow/old controls, health200, private API401, JS ошибок нет. /tmp/calm-live-smoke.log; live-* снимки — реальные данные.
 - Снимки docs/screenshots/calm и отчёт docs/CALM_BLOCKS_RELEASE.md. Все mock stats/test covers только в temp fixture. Public E2E обновлены под прямое управление.
 

@@ -41,7 +41,8 @@ try{
   upstream.on('error',()=>{response.writeHead(502);response.end();});request.pipe(upstream);
  });
  await new Promise(resolve=>proxy.listen(3143,'127.0.0.1',resolve));
- if(process.env.CALM_TOUCH_ONLY)await command(['node_modules/@playwright/test/cli.js','test','tests/visual.spec.ts','--grep','mobile direct','--workers=1','--retries=0'],{BASE_URL:origin,VISUAL_HTTPS:'true'});
+ if(process.env.CALM_IMAGE_DRAG_ONLY)await command(['node_modules/@playwright/test/cli.js','test','tests/direct-image-drag.spec.ts','--workers=1','--retries=0'],{BASE_URL:origin,VISUAL_HTTPS:'true'});
+ else if(process.env.CALM_TOUCH_ONLY)await command(['node_modules/@playwright/test/cli.js','test','tests/visual.spec.ts','--grep','mobile direct','--workers=1','--retries=0'],{BASE_URL:origin,VISUAL_HTTPS:'true'});
  else await command(['scripts/calm-browser-check.mjs'],{BASE_URL:origin,VISUAL_HTTPS:'true',E2E_OWNER_PASSWORD:password});
 }finally{
  if(proxy){proxy.closeAllConnections();await new Promise(resolve=>proxy.close(resolve));}
