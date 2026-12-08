@@ -2,7 +2,7 @@
 2026-12-08 · feature/portfolio-dashboard. Water/rim/weather stage deployed and verified.
 
 ## Production / access
-- Live990e436: https://x0vpn.xyz. Release /srv/portfolio/releases/20261208T135759Z-990e436; backup /var/backups/portfolio/portfolio-20261208T135800Z.tar.gz. Rollback code66483c5 remains /srv/portfolio/releases/20261208T104121Z-66483c5. Data /var/lib/portfolio preserved; owner profile remains unpublished.
+- Live37b81ed: https://x0vpn.xyz. Release /srv/portfolio/releases/20261208T135934Z-37b81ed; backup /var/backups/portfolio/portfolio-20261208T135934Z.tar.gz. Rollback code66483c5 remains /srv/portfolio/releases/20261208T104121Z-66483c5. Data /var/lib/portfolio preserved; owner profile remains unpublished.
 - Owner owner; private password /etc/portfolio/owner-password (600), environment /etc/portfolio/environment. Never print credentials or run tests on production data.
 - GitHub normal push attempted2026-12-08 after release; exit128: missing HTTPS Username (terminal prompts disabled). Origin HasanXDeveloper/Portfolio-Dashboard, branch feature/portfolio-dashboard. Code/report commits remain local; no force push.
 
