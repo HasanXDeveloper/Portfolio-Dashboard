@@ -1,8 +1,8 @@
 # Status
-2026-12-08. Ветка feature/portfolio-dashboard. Активный этап: спокойный дизайн и карточки-блоки без режима редактирования.
+2026-12-08. Ветка feature/portfolio-dashboard. Выпущен спокойный дизайн и карточки-блоки без режима редактирования.
 
 ## Production / доступ
-- Пока live6900169/source3cac5e2: https://x0vpn.xyz, portfolio+Caddy. /srv/portfolio/releases/20261206T193211Z-3cac5e2. Backup /var/backups/portfolio/portfolio-20261206T193211Z.tar.gz. Данные /var/lib/portfolio сохранены; owner ещё не публиковал профиль.
+- Live e3474c6: https://x0vpn.xyz, portfolio+Caddy active. Release /srv/portfolio/releases/20261208T103434Z-e3474c6. Backup /var/backups/portfolio/portfolio-20261208T103435Z.tar.gz (+sha256). Предыдущий3cac5e2 сохранён для отката. Данные /var/lib/portfolio сохранены; owner ещё не публиковал профиль.
 - Владелец owner; приватный пароль /etc/portfolio/owner-password (600). Backend/API/SQLite/auth/snapshot/media сохраняются.
 - GitHub HTTPS push раньше блокировался отсутствием авторизации; gh/connector отсутствовали. Не force push/не искать секреты.
 
@@ -21,9 +21,10 @@
 - /tmp/calm-qa-shipping.log: Chromium7ширин, mouse drag, invisible handle, preset resize/reload, S/M/L compositions, real touch same-gesture hold+native scroll, project click, owner preset publication. WebKit390 passed; JS ошибок нет.
 - /tmp/calm-touch-qa.log: отдельный реальный CDP touch resize, hold/drag/reload/native scroll passed15.8с.
 - Software WebGL перегружал VPS; добавлен capability fallback (SwiftShader/llvmpipe/major caveat). Аппаратные refraction/FPS на реальном iPhone не проверены,90+/60FPS не заявлены.
+- Live smoke390/1440 passed: no overflow/old controls, health200, private API401, JS ошибок нет. /tmp/calm-live-smoke.log; live-* снимки — реальные данные.
 - Снимки docs/screenshots/calm и отчёт docs/CALM_BLOCKS_RELEASE.md. Все mock stats/test covers только в temp fixture. Public E2E обновлены под прямое управление.
 
-## Сейчас / далее
-1. Коммит проверенного этапа и deploy/install-release.sh с backup. Короткий live smoke: node scripts/smoke-calm-live.mjs.
-2. Обновить STATUS release/backup, финальный docs commit; push при доступной GitHub авторизации, иначе явно сообщить блокер.
-3. Не возвращать planet/видимые drag-resize markers/edit button/gray placeholder. Не повторять глобальный анализ backend.
+## Продолжение / ограничения
+1. GitHub push требует авторизации в среде. Отправить feature/portfolio-dashboard после восстановления доступа, без force push. Локальные коммиты и рабочая предыдущая версия сохранены.
+2. Аппаратные refraction/FPS на реальных Safari/iPhone и Lighthouse нового выпуска не измерялись. На software GPU действует CSS fallback; не заявлять90+/60FPS.
+3. Не возвращать planet/видимые drag-resize markers/edit button/gray placeholder. Owner заполняет реальную аватарку в профиле; layout presets — единственный источник размеров. Не повторять глобальный анализ backend.
