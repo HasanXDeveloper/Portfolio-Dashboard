@@ -11,3 +11,6 @@ Sources examined include the [Onest specimen](https://fonts.google.com/specimen/
 40 tests, lint/typecheck and standalone build passed. Playwright covered WebKit at 390 px and Chromium at 390/1440 px. Both engines loaded local Cyrillic and Latin, showed the stationary backdrop, and ran the finite entry, calendar, track and modal animations. Switching the OS reduced-motion preference disabled motion immediately and persisted across reload without hydration errors. Chromium also checked icon focus, layout dragging and persistence. Browser fixture data remained isolated in a temporary SQLite/HTTPS harness.
 
 A focused final run verified that project dialog focus returns to its initiating link, and that turning motion off in the owner panel applies to the published snapshot.
+
+
+The VPS release b34fff5 is live with the previous release retained for rollback. Live Chromium verification at 390 and 1440 px confirmed local fonts, the stationary asset, working weather, no horizontal overflow or JavaScript errors, and reduced motion. Screenshots are in docs/screenshots/design. Regular GitHub push returned exit 128 because HTTPS authorization is unavailable on the VPS.
