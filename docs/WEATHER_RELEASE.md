@@ -21,3 +21,9 @@ Material follows the existing bilalgursen/liquid-glass adapter. Pointer presses 
 - WebKit390 passed. Narrow375 S/M/L passed in Chromium after correcting a12px overflow in the large mobile forecast; only mobile spacing changed. Final packaged build (exit0) passed375 S/M/L in both Chromium and WebKit, without overflow or JS errors. Screenshots: docs/screenshots/weather (explicit test fixtures).
 - A real New York Open-Meteo probe passed against a separate temporary database. Production data was not used for tests.
 - No new Lighthouse/FPS score claimed. Hardware refraction on an actual iPhone remains unmeasured; software rendering uses the existing CSS fallback.
+
+## Deployment
+- Live https://x0vpn.xyz, code990e436, release /srv/portfolio/releases/20261208T135759Z-990e436.
+- Persistent data retained; backup /var/backups/portfolio/portfolio-20261208T135800Z.tar.gz. Previous66483c5 release retained for rollback. Owner draft was not published or replaced with fixtures.
+- Read-only live390/1440 acceptance passed: health200, private city search401, New York weather statusok with America/New_York timezone, no overflow or JS errors. live-* screenshots contain actual production weather; other screenshots use explicitly labeled isolated fixtures.
+- Normal GitHub push failed with missing HTTPS Username (exit128); code and documentation commits are local. Deployment succeeded independently. No force push or unrelated DNS changes.
