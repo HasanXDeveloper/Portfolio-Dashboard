@@ -19,3 +19,15 @@ export const registry: Record<Widget['type'],{ru:string;en:string;description:st
 };
 export function createWidget(type:Widget['type'],id:string=type):Widget{return {id,type,schemaVersion:1,title:'',visible:true,size:type==='profile'?'L':'M',text:'',url:'',image:'',imageAlt:'',items:[],timezone:'Etc/UTC',hour12:false,weather:{...DEFAULT_WEATHER_LOCATION}};}
 export function emptyContent():Content{return {schemaVersion:1,profile:{name:'',role:'',bio:'',avatar:'',avatarAlt:'',location:'',availability:'',email:'',showEmail:false,links:[]},projects:[],widgets:['profile','projects','stack','github','clock','contact','calendar','spotify','shortcuts'].map(t=>createWidget(t==='clock'?'weather':t as Widget['type'],t)),layouts:{lg:[{i:'profile',x:0,y:0,w:5,h:5},{i:'projects',x:5,y:0,w:7,h:5},{i:'stack',x:0,y:5,w:4,h:3},{i:'github',x:4,y:5,w:5,h:3},{i:'clock',x:9,y:5,w:3,h:3},{i:'contact',x:0,y:8,w:12,h:2},{i:'calendar',x:0,y:10,w:3,h:3},{i:'spotify',x:3,y:10,w:6,h:3},{i:'shortcuts',x:9,y:10,w:3,h:3}],md:[{i:'profile',x:0,y:0,w:3,h:5},{i:'projects',x:3,y:0,w:3,h:5},{i:'stack',x:0,y:5,w:3,h:3},{i:'github',x:3,y:5,w:3,h:3},{i:'clock',x:0,y:8,w:2,h:3},{i:'contact',x:2,y:8,w:4,h:3},{i:'calendar',x:0,y:11,w:3,h:3},{i:'spotify',x:0,y:14,w:6,h:3},{i:'shortcuts',x:0,y:17,w:6,h:3}],sm:[{i:'profile',x:0,y:0,w:2,h:6},{i:'projects',x:0,y:6,w:2,h:5},{i:'stack',x:0,y:11,w:2,h:4},{i:'github',x:0,y:15,w:2,h:4},{i:'clock',x:0,y:19,w:2,h:3},{i:'contact',x:0,y:22,w:2,h:3},{i:'calendar',x:0,y:25,w:2,h:3},{i:'spotify',x:0,y:28,w:2,h:3},{i:'shortcuts',x:0,y:31,w:2,h:3}]},settings:{background:{style:'veil',intensity:.7,speed:.18,interactive:true},language:'ru',title:'Портфолио',description:'Проекты, технологии и контакты разработчика.',accent:'mint',glass:'medium',density:'comfortable',motion:true,githubUsername:''}};}
+
+/** Public shell before the owner publishes their first snapshot. */
+export function launchContent(): Content {
+ const content = emptyContent();
+ const types = new Set<Widget['type']>(['profile','projects','weather','calendar','spotify']);
+ content.widgets = content.widgets.filter(widget => types.has(widget.type));
+ const ids = new Set(content.widgets.map(widget => widget.id));
+ for (const bp of ['lg','md','sm'] as const) {
+  content.layouts[bp] = content.layouts[bp].filter(item => ids.has(item.i));
+ }
+ return content;
+}

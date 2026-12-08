@@ -2,6 +2,8 @@
 import {useState} from 'react';
 import {AnimatePresence,m} from 'motion/react';
 import type {Widget,Locale} from '@/lib/shared/schema';
+import {Layers3} from 'lucide-react';
+import {CardEmpty} from '@/components/dashboard/CardEmpty';
 import {t} from '@/lib/shared/i18n';
 
 const logos:Record<string,string>={react:'react',reactjs:'react',typescript:'typescript',ts:'typescript',javascript:'javascript',js:'javascript',nextjs:'nextdotjs',next:'nextdotjs',nodejs:'nodedotjs',node:'nodedotjs',python:'python',postgresql:'postgresql',postgres:'postgresql',docker:'docker',git:'git',linux:'linux',figma:'figma',go:'go',golang:'go',rust:'rust'};
@@ -13,7 +15,7 @@ export function TechStack({widget,locale}:{widget:Widget;locale:Locale}){
  const large=widget.size==='L';
  const filtered=large&&active!=='all'?widget.items.filter(item=>item.detail===active):widget.items;
  const items=filtered.slice(0,widget.size==='S'?4:widget.size==='M'?6:18);
- if(!items.length)return <div className="empty-state compact-empty"><p>{t(locale).stackEmpty}</p></div>;
+ if(!items.length)return <CardEmpty icon={Layers3}>{t(locale).stackEmpty}</CardEmpty>;
  return <div className={`stack-composition ${large?'stack-interactive':''}`}>
   {large&&categories.length>0&&<div className="stack-filters" aria-label={locale==='ru'?'Категории технологий':'Technology categories'}>{['all',...categories].map(category=><button key={category} aria-pressed={active===category} onClick={()=>setSelected(category)}>{active===category&&<m.span layoutId={`stack-filter-${widget.id}`} className="stack-filter-indicator"/>}<span>{category==='all'?(locale==='ru'?'Все':'All'):category}</span></button>)}</div>}
   <div className={`stack-list ${large?'stack-expanded':''}`}><AnimatePresence initial={false} mode="popLayout">{items.map(item=>{

@@ -12,3 +12,4 @@ Owner workflow passed against a production standalone build and temporary SQLite
 - [x] Weather implementation: chosen New York default, owner city search, public published-only forecast, cache/backoff and S/M/L compositions. Release acceptance in docs/WEATHER_RELEASE.md.
 
 - [x] Utility widgets: local calendar, on-demand Spotify player, shortcuts and monochrome weather. See docs/UTILITY_WIDGETS_RELEASE.md.
+- [x] MVP visual review: compact public launch view, cover artwork, clear music controls, purposeful navigation and consistent empty states. See docs/MVP_POLISH_RELEASE.md.

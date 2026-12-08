@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import {emptyContent} from '../lib/shared/registry';
+import {emptyContent,launchContent} from '../lib/shared/registry';
+import {contentSchema} from '../lib/shared/schema';
 import {visualLayouts} from '../lib/shared/visual-layout';
 import {widgetPresets,presetLayouts} from '../lib/shared/widget-presets';
 describe('block layouts',()=>{
@@ -20,4 +21,12 @@ describe('block layouts',()=>{
   for(const bp of ['lg','md','sm'] as const)for(const item of base[bp])expect(next[bp].find(other=>other.i===item.i)).toEqual(item);
   for(const bp of ['lg','md','sm'] as const)expect(widgetPresets('clock',bp).every(p=>p.h===3)).toBe(true);
  });
+});
+
+it('keeps the initial public layout valid and places the playable card before empty projects on a phone', () => {
+ const content = contentSchema.parse(launchContent());
+ expect(content.widgets.map(widget => widget.type).sort()).toEqual(['calendar','profile','projects','spotify','weather']);
+ const mobile = visualLayouts(content.layouts, content.widgets).sm;
+ expect(mobile.find(item => item.i==='spotify')!.y).toBeLessThan(mobile.find(item => item.i==='projects')!.y);
+ expect(emptyContent().widgets.some(widget => widget.type==='github')).toBe(true);
 });

@@ -10,7 +10,9 @@ export function visualLayouts(layouts:Layouts,widgets:Widget[],compact?:{noCover
  for(const bp of ['lg','md','sm'] as const){
   const expanded=widgets.some(widget=>widget.type==='calendar' || widget.type==='spotify');
   const order=expanded
-   ?['profile','weather','calendar','projects','spotify','stack','github','shortcuts','contact']
+   ?(bp==='sm'
+    ?['profile','weather','calendar','spotify','projects','stack','github','shortcuts','contact']
+    :['profile','weather','calendar','projects','spotify','stack','github','shortcuts','contact'])
    :bp==='sm'?['profile','weather','clock','stack','projects','github','contact']:['profile','projects','stack','weather','clock','github','contact'];
   const sorted=[...widgets].sort((a,b)=>{const rank=(w:Widget)=>{const i=order.indexOf(w.type);return i<0?order.length:i;};return rank(a)-rank(b);});
   for(const widget of sorted){

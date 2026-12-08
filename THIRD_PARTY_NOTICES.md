@@ -54,3 +54,6 @@ The previous dpawlikowski CSS material, Paper Shaders background and Magnetic co
 ## Utility widgets
 - Current weather SVGs and widget controls use Lucide React. Lucide is ISC with Feather portions under MIT. See [retained package license](public/licenses/LUCIDE_LICENSE). The older Meteocons assets documented above are no longer bundled.
 - Spotify playback uses the official on-demand [Spotify Embed](https://developer.spotify.com/documentation/embeds/tutorials/creating-an-embed). The app does not download, rehost, or autoplay tracks. Track metadata in the default selection links to the original Spotify recordings.
+
+## MVP polish
+- The original white Spotify wordmark is used solely to attribute and link to Spotify content. Source: the [official Full Logo package](https://developer.spotify.com/images/guidelines/design/2024-spotify-full-logo.zip) under the [Spotify branding guidelines](https://developer.spotify.com/documentation/design). Spotify owns the mark. Default artwork is loaded from the providers' oEmbed thumbnail URLs in its original aspect ratio and is not included in the repository.

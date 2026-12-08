@@ -12,7 +12,7 @@ await access('.next/standalone/server.js');
 const directory=await mkdtemp(join(tmpdir(),'portfolio-visual-'));
 const origin='https://127.0.0.1:3143';
 const password=randomBytes(32).toString('base64url');
-const env={...process.env,DATA_DIR:join(directory,'data'),APP_ORIGIN:origin,NODE_ENV:'production',VISUAL_FIXTURE:'true',ATMOSPHERE_FIXTURE:'true',CALM_FIXTURE:'true',WEATHER_FIXTURE:'true',OPEN_METEO_API_KEY:'',DEMO_MODE:'false',NEXT_TELEMETRY_DISABLED:'1',GITHUB_TOKEN:''};
+const env={...process.env,DATA_DIR:join(directory,'data'),APP_ORIGIN:origin,NODE_ENV:'production',VISUAL_FIXTURE:'true',ATMOSPHERE_FIXTURE:'true',CALM_FIXTURE:'true',WEATHER_FIXTURE:'true',MVP_FIXTURE_UNPUBLISHED:process.argv[2]==='mvp'?'true':'false',OPEN_METEO_API_KEY:'',DEMO_MODE:'false',NEXT_TELEMETRY_DISABLED:'1',GITHUB_TOKEN:''};
 async function command(args,extra={}){
  const child=spawn(process.execPath,args,{env:{...env,...extra},stdio:'inherit'});
  const [code]=await once(child,'exit');
@@ -41,7 +41,7 @@ try{
   upstream.on('error',()=>{response.writeHead(502);response.end();});request.pipe(upstream);
  });
  await new Promise(resolve=>proxy.listen(3143,'127.0.0.1',resolve));
- await command([process.argv[2] === 'widgets' ? 'scripts/utility-widget-check.mjs' : process.env.WEATHER_MOBILE_ONLY ? 'scripts/weather-mobile-check.mjs' : 'scripts/weather-browser-check.mjs'],{BASE_URL:origin,VISUAL_HTTPS:'true',E2E_OWNER_PASSWORD:password});
+ await command([process.argv[2] === 'mvp' ? 'scripts/mvp-browser-check.mjs' : process.argv[2] === 'widgets' ? 'scripts/utility-widget-check.mjs' : process.env.WEATHER_MOBILE_ONLY ? 'scripts/weather-mobile-check.mjs' : 'scripts/weather-browser-check.mjs'],{BASE_URL:origin,VISUAL_HTTPS:'true',E2E_OWNER_PASSWORD:password});
 }finally{
  if(proxy){proxy.closeAllConnections();await new Promise(resolve=>proxy.close(resolve));}
  if(server&&server.exitCode===null){const closed=once(server,'exit');server.kill('SIGTERM');await closed;}

@@ -1,4 +1,10 @@
-# Current stage ·2026-12-08
+# MVP polish · 2026-12-08
+
+Reviewed the live site at 390 and 1440. The first-publication shell now keeps profile, weather, calendar, music and projects. The published layout and widget catalogue remain owner-controlled. Header and footer links were revised, empty cards share Lucide icon treatment, and the empty portrait frame stays in the owner preview. Spotify uses the original wordmark, attributed provider cover art, a clear play button, and a short track list at L. The official frame still requires an explicit action.
+
+40 tests, lint/typecheck and production build passed. Chromium 320/390/1440, WebKit 390 and the published-fixture flow passed. Deployment pending. See docs/MVP_POLISH_RELEASE.md.
+
+# Previous release · 2026-12-08
 
 Calendar, Spotify and Quick links added in S/M/L. Default (unpublished) dashboard includes them. Saved owner drafts and public snapshots retain their contents; the owner can add cards in Widgets and layout. Weather uses monochrome Lucide SVGs and the compact city/condition/temperature arrangement. New York and the Open-Meteo cache are unchanged.
 

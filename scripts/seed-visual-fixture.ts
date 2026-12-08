@@ -46,7 +46,8 @@ async function main(){
   const now=Date.now();const data={temperature:6,feelsLike:3,humidity:70,wind:4,code:2,isDay:true,observedAt:now,timezone:'America/New_York',high:8,low:1,hours:Array.from({length:6},(_,i)=>({time:now+i*7200000,temperature:7-i,code:i<3?2:0,isDay:i<3}))};
   getDb().prepare('INSERT INTO integration_cache(key,data,etag,updated_at,retry_after) VALUES(?,?,NULL,?,0)').run(weatherCacheKey(weather.weather),JSON.stringify({status:'ok',city:weather.weather.city,country:weather.weather.country,updatedAt:new Date(now).toISOString(),data}),now);
  }
- const draft=saveDraft(content,getDraft().revision);publishDraft(draft.revision);
+ const draft=saveDraft(content,getDraft().revision);
+ if(process.env.MVP_FIXTURE_UNPUBLISHED!=='true')publishDraft(draft.revision);
  console.log('Disposable visual fixture prepared.');
 }
 main().catch(error=>{console.error(error instanceof Error?error.message:'Fixture failed');process.exitCode=1;}).finally(closeDb);
