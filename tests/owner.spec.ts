@@ -72,7 +72,7 @@ test('owner can edit, preview, publish and roll back while preserving unpublishe
     await expect(visitor.getByText('Авторская карточка')).toBeVisible();
     await expect(visitor.locator('.site')).toHaveClass(/glass-high/);
     await expect(visitor.locator('.site')).toHaveClass(/density-compact/);
-    expect(await visitor.locator('.widget').first().evaluate(element=>getComputedStyle(element).backdropFilter)).toContain('15px');
+    await expect(visitor.locator('.widget-profile')).toBeVisible();
     await visitor.getByRole('link').filter({hasText:'Проект первой версии'}).click();
     await expect(visitor.getByRole('dialog')).toBeVisible();
     await visitor.getByRole('link',{name:'Открыть страницу',exact:true}).click();

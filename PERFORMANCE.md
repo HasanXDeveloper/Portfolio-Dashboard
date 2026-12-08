@@ -28,3 +28,7 @@ Linux WebKit не предоставил пригодных RAF samples; Firefox
 ## Этап живого фона
 
 Добавлен один лениво загружаемый Paper Shaders WebGL2 canvas: максимум170000пикселей на телефоне/420000на широком экране, minPixelRatio1, low-power context. Выбраны только два шейдера из zero-dependency пакета. Редактирование сетки, невидимая вкладка и выход из viewport останавливают движение; reduced motion/transparency и low effects полностью исключают WebGL. Pointer-параллакс использует CSS variables с объединением событий через RAF, без React state. Проверка этого этапа измеряет фактическое количество canvas и размер drawing buffer. Lighthouse и аппаратные FPS после добавления фона пока не измерены; предыдущие баллы выше относятся к74c6491/3fb7948, а не к новому выпуску.
+
+## Спокойные карточки-блоки —2026-12-08
+
+Paper Shaders и непрерывный фон удалены. Bilalgursen GlassLayer использует общий WebGL2 engine и неподвижный материал GlassCard, без live/swell/pull/cursorLight. Программный SwiftShader на VPS оказался слишком дорогим: capability check отказывается от software renderer и major-performance-caveat, используя frosted CSS fallback. Переход размеров ограничен preset boundary, React state не обновляется на каждом пикселе для содержимого. На подходящих аппаратных GPU остаётся upstream оптика. Это проверка fallback/функциональности на VPS, не доказательство аппаратных60FPS. Lighthouse/FPS нового выпуска не измерялись.

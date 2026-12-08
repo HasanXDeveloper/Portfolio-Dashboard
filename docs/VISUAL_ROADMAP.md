@@ -18,3 +18,7 @@
 ## Следующий визуальный этап: атмосфера и взаимодействия
 
 Реализация и приёмка описаны в ATMOSPHERE_RELEASE.md. Один Paper Shaders фон с owner settings, физические microinteractions, разные композиции виджетов и постоянное правило готовых решений в AGENTS.md. Без изменения серверного workflow. Выпуск и GitHub blocker — STATUS.md.
+
+##2026-12-08: спокойные карточки-блоки
+
+Текущий визуальный этап заменяет Atmosphere: источник bilalgursen/liquid-glass, static background, direct drag и невидимые corners без edit mode/placeholder, единые presets и отдельные композиции. Реализация/проверки — CALM_BLOCKS_RELEASE.md; deployment/GitHub — STATUS.md.

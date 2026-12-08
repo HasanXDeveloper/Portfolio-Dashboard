@@ -1,11 +1,11 @@
 import type { Content, Widget } from './schema';
 export const registry: Record<Widget['type'],{ru:string;en:string;description:string;sizes:Widget['size'][];schemaVersion:1}> = {
- profile:{ru:'Профиль',en:'Profile',description:'Имя, роль и немного о вас',sizes:['M','L'],schemaVersion:1},
+ profile:{ru:'Профиль',en:'Profile',description:'Имя, роль и немного о вас',sizes:['S','M','L'],schemaVersion:1},
  projects:{ru:'Проекты',en:'Projects',description:'Избранные работы и их истории',sizes:['S','M','L'],schemaVersion:1},
  stack:{ru:'Технологии',en:'Tech stack',description:'Инструменты, с которыми вы работаете',sizes:['S','M','L'],schemaVersion:1},
  github:{ru:'GitHub',en:'GitHub',description:'Публичные репозитории и статистика',sizes:['S','M','L'],schemaVersion:1},
  working:{ru:'Сейчас в работе',en:'Working on',description:'Текущий фокус и обновления',sizes:['S','M','L'],schemaVersion:1},
- experience:{ru:'Опыт',en:'Experience',description:'Работа, образование и достижения',sizes:['M','L'],schemaVersion:1},
+ experience:{ru:'Опыт',en:'Experience',description:'Работа, образование и достижения',sizes:['S','M','L'],schemaVersion:1},
  contact:{ru:'Контакты',en:'Contact',description:'Способы связаться с вами',sizes:['S','M','L'],schemaVersion:1},
  clock:{ru:'Местное время',en:'Local time',description:'Время в выбранном часовом поясе',sizes:['S','M'],schemaVersion:1},
  status:{ru:'Статус сервисов',en:'Service status',description:'Только публичные названия и статусы',sizes:['S','M','L'],schemaVersion:1},

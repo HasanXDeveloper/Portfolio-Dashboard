@@ -1,4 +1,5 @@
 import {readFile} from 'node:fs/promises';
+import sharp from 'sharp';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {demoContent} from '../lib/shared/demo';
@@ -20,7 +21,7 @@ async function main(){
  content.profile.location='';
  content.profile.bio='Тестовая страница для проверки композиции и взаимодействий.';
  const clock=content.widgets.find(widget=>widget.type==='clock');if(clock)clock.timezone='Asia/Tokyo';
- const image=await uploadMedia(await readFile('docs/screenshots/refactor-before/1440.png'),'image/png','Снимок предыдущей версии Dashboard — тестовая обложка');
+ const image=await uploadMedia(process.env.CALM_FIXTURE==='true'?await sharp(await readFile('public/quiet-backdrop.svg')).png().toBuffer():await readFile('docs/screenshots/refactor-before/1440.png'),'image/png','Снимок предыдущей версии Dashboard — тестовая обложка');
  content.projects[0]={...content.projects[0],title:'Пример проекта',summary:'Демонстрационная карточка с реальным снимком приложения. Данные не относятся к владельцу.',body:'## Проверка подробностей\n\nТестовая страница. Проверяются изображения, ссылки, фокус и анимация раскрытия.',cover:image.url,coverAlt:image.alt,gallery:[{src:image.url,alt:image.alt}]};
  const showcase=createWidget('stack','stack-showcase');
  showcase.size='L';showcase.title='Технологии по категориям';showcase.items=content.widgets.find(widget=>widget.type==='stack')!.items.map((item,index)=>({...item,detail:index<3?'Client':index<5?'Server':'Design'}));

@@ -21,3 +21,5 @@
 - No force push, branch deletion, destructive migrations, or unrelated DNS changes.
 - User authorized deployment and DNS changes for x0vpn.xyz only; no repeated approval needed.
 - Avoid rewriting stable modules. Delegate bounded independent tasks with explicit file ownership.
+- Current design: bilalgursen/liquid-glass stationary GlassCard material; no planet, decorative grips, resize drawings, edit mode/button, gray drop placeholder, dock, or animated shader background. Blank portrait frames are reserved for the owner's actual avatar.
+- Cards are always directly draggable (touch: hold then move in the same gesture). Resize uses invisible corner hit areas and per-widget S/M/L block presets from lib/shared/widget-presets.ts. Composition must change with the preset; never allow arbitrary final pixel dimensions. Keep native touch scrolling and links working.

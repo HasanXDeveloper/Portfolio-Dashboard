@@ -1,16 +1,14 @@
 'use client';
-import Link from 'next/link';
 import {useState} from 'react';
 import dynamic from 'next/dynamic';
-import {m,AnimatePresence} from 'motion/react';
-import {ArrowUpRight,Copy,Check,ArrowRight,Server,MapPin,Disc3,Folder,ChevronLeft,ChevronRight,Mail} from 'lucide-react';
+import {ArrowUpRight,Copy,Check,ArrowRight,Server,Disc3} from 'lucide-react';
 import type {Content,Widget,Locale,Project} from '@/lib/shared/schema';
 import {t} from '@/lib/shared/i18n';
 import {Clock} from './Clock';
 import {TechStack} from './TechStack';
 import {GitHubActivity} from './GitHubActivity';
-import {Magnetic} from '@/components/ui/Magnetic';
-import {GlassSurface} from '@/components/ui/GlassSurface';
+import {Profile} from './Profile';
+import {Projects} from './Projects';
 import type {GithubData} from '@/lib/shared/github';
 export type {GithubData} from '@/lib/shared/github';
 export function SafeLink({href,children,className}:{href:string;children:React.ReactNode;className?:string}){return <a href={href} target={href.startsWith('mailto:')?undefined:'_blank'} rel="noopener noreferrer" className={className}>{children}</a>;}
@@ -20,33 +18,15 @@ export const Markdown=dynamic(()=>import('./Markdown'));
 export function Renderer({widget:w,content:c,locale,github,preview=false,onProject}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;onProject?:(project:Project)=>void}){
  const words=t(locale);const p=c.profile;
  const [copied,setCopied]=useState(false);
- const [projectIndex,setProjectIndex]=useState(0);
  const [copyError,setCopyError]=useState(false);
- if(w.type==='profile')return <div className="profile-content">
-  <div className="profile-identity"><div className="profile-title">{p.availability&&<span className="status-pill"><i/>{p.availability}</span>}<h1 className="profile-headline">{(p.name||words.noName).split(/(\s+)/).map((word,index)=><span className="headline-mask" key={index}><span style={{'--word-delay':`${Math.min(index*35,160)}ms`} as React.CSSProperties}>{word}</span></span>)}</h1>{p.role&&<p className="role">{p.role}</p>}{p.bio&&<p className="profile-bio">{p.bio}</p>}{!p.name&&<p className="profile-bio">{locale==='ru'?'Профиль ещё не опубликован':'Profile not published yet'}</p>}</div>
-   {p.avatar?<img src={p.avatar} width={110} height={110} alt={p.avatarAlt||p.name} className="avatar" fetchPriority="high"/>:<div className="profile-sculpture" aria-hidden="true"><div className="sculpture-halo"/><div className="sculpture-core"/><div className="sculpture-caustic"/><div className="sculpture-ring ring-one"/><div className="sculpture-ring ring-two"/><GlassSurface className="sculpture-glass" optical><span/></GlassSurface></div>}
-  </div>
-  {(p.location||p.links.length>0)&&<div className="profile-bottom">{p.location&&<span><MapPin size={12}/>{p.location}</span>}<div>{p.links.slice(0,3).map(link=><SafeLink href={link.url} key={link.label+link.url}>{link.label}<ArrowUpRight size={12}/></SafeLink>)}</div></div>}
- </div>;
- if(w.type==='projects'){
-  const projects=[...c.projects.filter(project=>project.published)].sort((a,b)=>Number(b.featured)-Number(a.featured));
-  const project=projects[projectIndex%Math.max(1,projects.length)];
-  if(!project)return <div className="empty-project"><Folder size={28} strokeWidth={1}/><p>{words.emptyProjects}</p></div>;
-  return <div className="projects-content" data-project-status={project.status}><AnimatePresence mode="wait" initial={false}><m.div key={project.id} initial={{opacity:0,x:8}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-8}} transition={{duration:.18}}>
-   <Link href={`${preview?'/admin/preview':''}/projects/${project.slug}?lang=${locale}`} className={`project-preview ${!project.cover?'without-cover':''}`} onClick={event=>{if(onProject&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();onProject(project);}}}>
-    <m.div layoutId={`project-${project.id}`} className="project-inner">
-     {project.cover&&<div className="project-art"><m.img layoutId={`cover-${project.id}`} src={project.cover} width={800} height={500} alt={project.coverAlt||project.title} loading={projectIndex===0?'eager':'lazy'} fetchPriority={projectIndex===0?'high':'auto'}/><Magnetic className="project-open-magnetic"><span className="project-open"><ArrowUpRight size={18}/></span></Magnetic></div>}
-     <div className="project-info"><span className={`project-status status-${project.status}`}><i/>{({active:locale==='ru'?'В разработке':'In progress',completed:locale==='ru'?'Завершён':'Completed',archived:locale==='ru'?'Архив':'Archived'})[project.status]}</span><div className="project-title-row"><m.h2 layoutId={`title-${project.id}`}>{project.title}</m.h2>{!project.cover&&<ArrowUpRight size={19}/>}</div><p>{project.summary}</p><div className="tags">{project.tags.slice(0,4).map(tag=><span key={tag}>{tag}</span>)}</div></div>
-    </m.div>
-   </Link>
-  </m.div></AnimatePresence>{projects.length>1&&<div className="project-pagination"><span>{(projectIndex%projects.length)+1} / {projects.length}</span><button aria-label={locale==='ru'?'Предыдущий проект':'Previous project'} onClick={()=>setProjectIndex((projectIndex-1+projects.length)%projects.length)}><ChevronLeft size={17}/></button><button aria-label={locale==='ru'?'Следующий проект':'Next project'} onClick={()=>setProjectIndex((projectIndex+1)%projects.length)}><ChevronRight size={17}/></button></div>}</div>;
- }
+ if(w.type==='profile')return <Profile profile={p} size={w.size} locale={locale}/>;
+ if(w.type==='projects')return <Projects projects={c.projects} size={w.size} locale={locale} preview={preview} onProject={onProject}/>;
  if(w.type==='stack')return <TechStack widget={w} locale={locale}/>;
  if(w.type==='github')return <GitHubActivity data={github} locale={locale} size={w.size}/>;
- if(w.type==='clock')return <Clock timezone={w.timezone} hour12={w.hour12} locale={locale}/>;
- if(w.type==='contact')return <div className="contact-content"><div className="contact-caption"><Mail size={21} strokeWidth={1.3}/><h2>{locale==='ru'?'На связи':'Get in touch'}</h2></div><div className="contact-links">{p.links.map(link=><SafeLink key={link.label+link.url} href={link.url} className="pill-link">{link.label}<ArrowUpRight size={14}/></SafeLink>)}{p.showEmail&&p.email&&<><a className="pill-link" href={`mailto:${p.email}`}>{p.email}<ArrowRight size={14}/></a><button type="button" className="icon-button" aria-label={copied?words.copied:words.copy} onClick={async()=>{try{await navigator.clipboard.writeText(p.email);setCopied(true);setCopyError(false);setTimeout(()=>setCopied(false),2000);}catch{setCopyError(true);}}}>{copied?<Check size={16}/>:<Copy size={16}/>}</button></>}{!p.links.length&&!(p.showEmail&&p.email)&&<p className="muted small">{words.contactEmpty}</p>}{copyError&&<span role="status" className="small muted">{locale==='ru'?'Не удалось скопировать. Выделите email.':'Copy failed. Select the email.'}</span>}</div></div>;
+ if(w.type==='clock')return <Clock timezone={w.timezone} hour12={w.hour12} locale={locale} size={w.size}/>;
+ if(w.type==='contact')return <div className="contact-content"><div className="contact-caption"><h2>{locale==='ru'?'На связи':'Get in touch'}</h2></div><div className="contact-links">{p.links.map(link=><SafeLink key={link.label+link.url} href={link.url} className="pill-link">{link.label}<ArrowUpRight size={14}/></SafeLink>)}{p.showEmail&&p.email&&<><a className="pill-link" href={`mailto:${p.email}`}>{p.email}<ArrowRight size={14}/></a><button type="button" className="icon-button" aria-label={copied?words.copied:words.copy} onClick={async()=>{try{await navigator.clipboard.writeText(p.email);setCopied(true);setCopyError(false);setTimeout(()=>setCopied(false),2000);}catch{setCopyError(true);}}}>{copied?<Check size={16}/>:<Copy size={16}/>}</button></>}{!p.links.length&&!(p.showEmail&&p.email)&&<p className="muted small">{words.contactEmpty}</p>}{copyError&&<span role="status" className="small muted">{locale==='ru'?'Не удалось скопировать. Выделите email.':'Copy failed. Select the email.'}</span>}</div></div>;
  if(w.type==='experience')return w.items.length?<ol className="timeline">{w.items.map((item,index)=><li key={index}><span className="tiny muted">{item.date}</span><h3>{item.title}</h3><p>{item.detail}</p>{item.url&&<SafeLink href={item.url}><ArrowUpRight size={14}/></SafeLink>}</li>)}</ol>:<p className="empty-state">{words.empty}</p>;
- if(w.type==='status')return w.items.length?<div className="service-list">{w.items.map((item,index)=><div key={index} className="service-row"><span className="server-identity"><span className="server-icon"><Server size={18}/></span>{item.title}</span><span className={`service-status ${item.status}`}><span className="signal-bars" aria-hidden="true"><i/><i/><i/></span>{words[item.status]}</span></div>)}</div>:<p className="empty-state">{words.empty}</p>;
+ if(w.type==='status')return w.items.length?<div className="service-list">{w.items.map((item,index)=><div key={index} className="service-row"><span className="server-identity"><Server size={16}/>{item.title}</span><span className={`service-status ${item.status}`}>{words[item.status]}</span></div>)}</div>:<p className="empty-state">{words.empty}</p>;
  if(w.type==='music')return w.text?<div className="music-content"><div className="record-art"><Disc3 size={50} strokeWidth={.8}/><i/></div><div><Markdown text={w.text}/>{w.url&&<SafeLink href={w.url}>{locale==='ru'?'Слушать':'Listen'}<ArrowUpRight size={14}/></SafeLink>}</div></div>:<div className="empty-state"><Disc3 size={28} strokeWidth={1}/><p>{words.empty}</p></div>;
  return <div className="custom-content">{w.image&&<img src={w.image} width={600} height={360} alt={w.imageAlt} loading="lazy"/>}{w.text?<Markdown text={w.text}/>:!w.items.length&&<p className="empty-state">{words.empty}</p>}{w.url&&<SafeLink href={w.url} className="pill-link">{locale==='ru'?'Открыть':'Explore'}<ArrowUpRight size={14}/></SafeLink>}{w.items.map((item,index)=><div className="working-item" key={index}><span className="working-indicator"/><div><h3>{item.title}</h3><p>{item.detail}</p><small className="muted">{item.date}</small></div></div>)}</div>;
 }

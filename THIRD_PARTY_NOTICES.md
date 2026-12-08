@@ -41,3 +41,7 @@ React Bits sources were evaluated, including GlassSurface, FluidGlass, GlassIcon
 ## Atmosphere and interaction update
 - Paper Shaders, Lost Coast Labs Inc., `@paper-design/shaders`0.0.84, Apache-2.0. MeshGradient/GodRays and ShaderMount used directly; uniform mappings adapted from official React adapters. Full LICENSE/NOTICE: components/ui/licenses/PAPER_SHADERS_{LICENSE,NOTICE}. https://github.com/paper-design/shaders
 - Magnetic component adapted from ibelick/motion-primitives (MIT,2024). Local pointer events and reduced-effects guards replace upstream global listeners. License: components/ui/licenses/MOTION_PRIMITIVES_LICENSE. https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx
+
+## Calm block-card redesign —2026-12-08
+GlassLayer, shared WebGL engine and DOM snapshot renderer copied from bilalgursen/liquid-glass at54339a3 (MIT). GlassSurface adapts the stationary GlassCard material; no swell, pull, cursor light or live background. Source files remain verbatim in components/ui/vendor/bilal; LICENSE retained there and in public/licenses/bilal-liquid-glass.txt. https://github.com/bilalgursen/liquid-glass
+The previous dpawlikowski CSS material, Paper Shaders background and Magnetic component are no longer used by this release. Their earlier notices document previous releases.
