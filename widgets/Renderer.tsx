@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import {ArrowUpRight,Copy,Check,ArrowRight,Server,Disc3} from 'lucide-react';
 import type {Content,Widget,Locale,Project} from '@/lib/shared/schema';
 import {t} from '@/lib/shared/i18n';
+import {Weather} from './Weather';
+import type {WeatherResult} from '@/lib/shared/weather';
 import {Clock} from './Clock';
 import {TechStack} from './TechStack';
 import {GitHubActivity} from './GitHubActivity';
@@ -15,7 +17,7 @@ export function SafeLink({href,children,className}:{href:string;children:React.R
 export const Markdown=dynamic(()=>import('./Markdown'));
 
 
-export function Renderer({widget:w,content:c,locale,github,preview=false,onProject}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;onProject?:(project:Project)=>void}){
+export function Renderer({widget:w,content:c,locale,github,preview=false,onProject,weather}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;weather?:WeatherResult;onProject?:(project:Project)=>void}){
  const words=t(locale);const p=c.profile;
  const [copied,setCopied]=useState(false);
  const [copyError,setCopyError]=useState(false);
@@ -23,6 +25,7 @@ export function Renderer({widget:w,content:c,locale,github,preview=false,onProje
  if(w.type==='projects')return <Projects projects={c.projects} size={w.size} locale={locale} preview={preview} onProject={onProject}/>;
  if(w.type==='stack')return <TechStack widget={w} locale={locale}/>;
  if(w.type==='github')return <GitHubActivity data={github} locale={locale} size={w.size}/>;
+ if(w.type==='weather')return <Weather widget={w} locale={locale} preview={preview} initial={weather}/>;
  if(w.type==='clock')return <Clock timezone={w.timezone} hour12={w.hour12} locale={locale} size={w.size}/>;
  if(w.type==='contact')return <div className="contact-content"><div className="contact-caption"><h2>{locale==='ru'?'На связи':'Get in touch'}</h2></div><div className="contact-links">{p.links.map(link=><SafeLink key={link.label+link.url} href={link.url} className="pill-link">{link.label}<ArrowUpRight size={14}/></SafeLink>)}{p.showEmail&&p.email&&<><a className="pill-link" href={`mailto:${p.email}`}>{p.email}<ArrowRight size={14}/></a><button type="button" className="icon-button" aria-label={copied?words.copied:words.copy} onClick={async()=>{try{await navigator.clipboard.writeText(p.email);setCopied(true);setCopyError(false);setTimeout(()=>setCopied(false),2000);}catch{setCopyError(true);}}}>{copied?<Check size={16}/>:<Copy size={16}/>}</button></>}{!p.links.length&&!(p.showEmail&&p.email)&&<p className="muted small">{words.contactEmpty}</p>}{copyError&&<span role="status" className="small muted">{locale==='ru'?'Не удалось скопировать. Выделите email.':'Copy failed. Select the email.'}</span>}</div></div>;
  if(w.type==='experience')return w.items.length?<ol className="timeline">{w.items.map((item,index)=><li key={index}><span className="tiny muted">{item.date}</span><h3>{item.title}</h3><p>{item.detail}</p>{item.url&&<SafeLink href={item.url}><ArrowUpRight size={14}/></SafeLink>}</li>)}</ol>:<p className="empty-state">{words.empty}</p>;
