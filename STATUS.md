@@ -1,4 +1,10 @@
-# MVP polish · 2026-12-08
+# Design system pass · 2026-12-08
+
+Local Onest variable type, two stationary reflected folds, single entry reveal and contextual icon, calendar, music and dialog motion implemented. Existing owner motion setting and system preference gate animations. Existing preset grid and glass renderer stay in place. See docs/DESIGN_SYSTEM_RELEASE.md.
+
+40 tests, lint/typecheck and final production build passed. WebKit 390 and Chromium 390/1440 passed fonts, foreground motion, static backdrop and live OS preference changes. The final focused project focus-restoration and owner switch scenarios passed. Deployment pending.
+
+# Previous release · 2026-12-08
 
 Reviewed the live site at 390 and 1440. The first-publication shell now keeps profile, weather, calendar, music and projects. The published layout and widget catalogue remain owner-controlled. Header and footer links were revised, empty cards share Lucide icon treatment, and the empty portrait frame stays in the owner preview. Spotify uses the original wordmark, attributed provider cover art, a clear play button, and a short track list at L. The official frame still requires an explicit action.
 

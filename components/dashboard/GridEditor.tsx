@@ -10,6 +10,13 @@ interface Props{layouts:Layouts;widgets:Widget[];breakpoint:Breakpoint;onChange:
 const interactive='button,input,textarea,select,summary,[contenteditable=true],[data-no-drag]';
 export default function GridEditor({layouts,widgets,breakpoint:bp,onChange,renderWidget,onGesture}:Props){
  const {width,containerRef,mounted}=useContainerWidth({measureBeforeMount:true});
+ const [arriving,setArriving]=useState(true);
+ const gridReady=mounted&&width>0;
+ useEffect(()=>{
+  if(!gridReady)return;
+  const timer=setTimeout(()=>setArriving(false),450);
+  return()=>clearTimeout(timer);
+ },[gridReady]);
  const [live,setLive]=useState<LayoutItem|null>(null);
  const touchActive=useRef(false),suppressClickUntil=useRef(0);
  const layout=useMemo(()=>layouts[bp].map(item=>({...item,minW:bp==='sm'?1:3,maxW:bp==='sm'?2:6,minH:3,maxH:6})),[layouts,bp]);
@@ -45,8 +52,8 @@ export default function GridEditor({layouts,widgets,breakpoint:bp,onChange,rende
   containerRef.current?.classList.remove('grid-active');setLive(null);touchActive.current=false;onGesture?.(false);
   const positions=final.map(({i,x,y,w,h})=>({i,x,y,w,h}));onChange(presetLayouts({...layouts,[bp]:positions},widgets));
  }
- return <div ref={containerRef} className="grid-editor" onDragStartCapture={event=>event.preventDefault()} onContextMenu={event=>{if(touchActive.current)event.preventDefault();}} onClickCapture={event=>{if(performance.now()<suppressClickUntil.current){event.preventDefault();event.stopPropagation();}}}>
-  {mounted&&width>0?<GridLayout key={bp} width={width} layout={layout} constraints={constraints} gridConfig={{cols:columns[bp],rowHeight:gridMetrics.row,margin:[bp==='sm'?gridMetrics.mobileGap:gridMetrics.gap,bp==='sm'?gridMetrics.mobileGap:gridMetrics.gap],containerPadding:[0,0]}} dragConfig={{enabled:true,bounded:true,cancel:interactive,threshold:5,allowMobileScroll:true,enableUserSelectHack:false}} resizeConfig={{enabled:true,handles:['se'],enableUserSelectHack:false}}
+ return <div ref={containerRef} className="grid-editor" data-arriving={arriving&&gridReady} onDragStartCapture={event=>event.preventDefault()} onContextMenu={event=>{if(touchActive.current)event.preventDefault();}} onClickCapture={event=>{if(performance.now()<suppressClickUntil.current){event.preventDefault();event.stopPropagation();}}}>
+  {gridReady?<GridLayout key={bp} width={width} layout={layout} constraints={constraints} gridConfig={{cols:columns[bp],rowHeight:gridMetrics.row,margin:[bp==='sm'?gridMetrics.mobileGap:gridMetrics.gap,bp==='sm'?gridMetrics.mobileGap:gridMetrics.gap],containerPadding:[0,0]}} dragConfig={{enabled:true,bounded:true,cancel:interactive,threshold:5,allowMobileScroll:true,enableUserSelectHack:false}} resizeConfig={{enabled:true,handles:['se'],enableUserSelectHack:false}}
    onDragStart={begin} onDrag={changed} onDragStop={final=>finish(final)} onResizeStart={()=>{touchActive.current=true;begin();}} onResize={(_layout,_old,item)=>{changed();if(item)setLive(current=>current?.i===item.i&&current.w===item.w&&current.h===item.h?current:{i:item.i,x:item.x,y:item.y,w:item.w,h:item.h});}} onResizeStop={final=>{changed();finish(final);}}>
    {widgets.map(widget=><div key={widget.id} data-widget-type={widget.type}>{renderWidget(widget,live?.i===widget.id?live:layouts[bp].find(item=>item.i===widget.id))}</div>)}
   </GridLayout>:<div className="bento-grid">{widgets.map(widget=>{

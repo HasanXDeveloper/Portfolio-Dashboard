@@ -57,3 +57,7 @@ The previous dpawlikowski CSS material, Paper Shaders background and Magnetic co
 
 ## MVP polish
 - The original white Spotify wordmark is used solely to attribute and link to Spotify content. Source: the [official Full Logo package](https://developer.spotify.com/images/guidelines/design/2024-spotify-full-logo.zip) under the [Spotify branding guidelines](https://developer.spotify.com/documentation/design). Spotify owns the mark. Default artwork is loaded from the providers' oEmbed thumbnail URLs in its original aspect ratio and is not included in the repository.
+
+## Typography and motion
+- **Onest Variable** by the Onest Project Authors, SIL OFL 1.1. Onest v11 Cyrillic, Latin and extended Latin WOFF2 distributions from [Google Fonts](https://fonts.google.com/specimen/Onest) are served locally. Copyright and license: [OFL.txt](public/fonts/onest/OFL.txt).
+- The finite reveal uses a CSS adaptation of the offset and opacity idea reviewed in [Magic UI Blur Fade](https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/blur-fade.tsx). MIT notice is retained in [MAGIC_UI_LICENSE](public/licenses/MAGIC_UI_LICENSE). React Bits Silk was a reference only.

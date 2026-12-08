@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
 import {Globe2, LockKeyhole, PanelsTopLeft} from 'lucide-react';
 import {LazyMotion,MotionConfig,LayoutGroup,AnimatePresence} from 'motion/react';
 import type {Content,Layouts,Locale,Widget,Project,LayoutItem} from '@/lib/shared/schema';
@@ -16,11 +16,22 @@ import GridEditor from './GridEditor';
 import {Renderer,type GithubData} from '@/widgets/Renderer';
 const features=()=>import('@/lib/shared/motion-features').then(module=>module.default);
 const ProjectDialog=dynamic(()=>import('./ProjectDialog'),{ssr:false});
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeToMotionPreference(update: () => void) {
+ const query = window.matchMedia(reducedMotionQuery);
+ query.addEventListener('change', update);
+ return () => query.removeEventListener('change', update);
+}
+const readMotionPreference = () => window.matchMedia(reducedMotionQuery).matches;
+const readServerMotionPreference = () => false;
+
 export function Dashboard({content,publishedId,locale:initialLocale='ru',github,preview=false,demo=false,weather}:{content:Content;publishedId:string;locale?:Locale;github?:GithubData|null;preview?:boolean;demo?:boolean;weather?:Record<string,WeatherResult>}){
  const widgets=useMemo(()=>content.widgets.filter(widget=>widget.visible).map(weatherWidget),[content.widgets]);
  const base=useMemo(()=>visualLayouts(content.layouts,widgets),[content.layouts,widgets]);
  const [locale,setLocale]=useState(initialLocale),[layouts,setLayouts]=useState(base),[bp,setBp]=useState<Breakpoint>('lg');
- const [ready,setReady]=useState(false),[gesture,setGesture]=useState(false),[selected,setSelected]=useState<Project|null>(null),[error,setError]=useState('');
+ const [ready,setReady]=useState(false),[gesture,setGesture]=useState(false),[selected,setSelected]=useState<{project:Project;trigger:HTMLAnchorElement;fallbackId:string}|null>(null),[error,setError]=useState('');
+ const prefersReducedMotion=useSyncExternalStore(subscribeToMotionPreference,readMotionPreference,readServerMotionPreference);
+ const motionEnabled=content.settings.motion&&!prefersReducedMotion;
  const layoutId=`${publishedId}:visual-2`;
  useEffect(()=>{
   if(!preview)try{const result=readLocalLayout(localStorage.getItem(LOCAL_LAYOUT_KEY),layoutId,base,widgets);setLayouts(presetLayouts(result.layouts,widgets));}catch{}
@@ -35,9 +46,9 @@ export function Dashboard({content,publishedId,locale:initialLocale='ru',github,
   {widget:widgets.find(widget=>widget.type==='spotify'),text:locale==='ru'?'Музыка':'Music'},
   {widget:widgets.find(widget=>widget.type==='contact'),text:locale==='ru'?'Контакты':'Contact'},
  ];
- function render(widget:Widget,item?:LayoutItem){const sized={...widget,size:sizeFor(widget,item,bp)};return <WidgetShell widget={sized} locale={locale}><Renderer widget={sized} content={content} locale={locale} github={github} weather={weather?.[widget.id]} preview={preview} onProject={gesture?undefined:setSelected}/></WidgetShell>;}
- return <LazyMotion features={features}><MotionConfig reducedMotion="always" transition={{duration:.16}}><LayoutGroup id="dashboard"><GlassContext.Provider value={{disabled:gesture||content.settings.glass==='low',level:content.settings.glass,motion:content.settings.motion}}>
-  <div onPointerDownCapture={event=>{event.currentTarget.dataset.inputMode='pointer';}} onKeyDownCapture={event=>{event.currentTarget.dataset.inputMode='keyboard';}} data-ready={ready} className={`site calm-dashboard density-${content.settings.density} glass-${content.settings.glass} accent-${content.settings.accent} ${gesture?'is-manipulating':''}`}>
+ function render(widget:Widget,item?:LayoutItem){const sized={...widget,size:sizeFor(widget,item,bp)};return <WidgetShell widget={sized} locale={locale}><Renderer widget={sized} content={content} locale={locale} github={github} weather={weather?.[widget.id]} preview={preview} onProject={gesture?undefined:(project,trigger)=>setSelected({project,trigger,fallbackId:`widget-${widget.id}`})}/></WidgetShell>;}
+ return <LazyMotion features={features}><MotionConfig reducedMotion={motionEnabled?'user':'always'} transition={{duration:motionEnabled ? 0.18 : 0}}><LayoutGroup id="dashboard"><GlassContext.Provider value={{disabled:gesture||content.settings.glass==='low',level:content.settings.glass,motion:motionEnabled}}>
+  <div onPointerDownCapture={event=>{event.currentTarget.dataset.inputMode='pointer';}} onKeyDownCapture={event=>{event.currentTarget.dataset.inputMode='keyboard';}} data-ready={ready} data-motion={motionEnabled} className={`site calm-dashboard density-${content.settings.density} glass-${content.settings.glass} accent-${content.settings.accent} ${gesture?'is-manipulating':''}`}>
    <Atmosphere settings={content.settings.background}/>
    <a className="skip-link" href="#dashboard">{locale==='ru'?'Перейти к содержимому':'Skip to content'}</a>
    <header className="site-header">
@@ -63,7 +74,7 @@ export function Dashboard({content,publishedId,locale:initialLocale='ru',github,
    }}><GridEditor layouts={layouts} widgets={widgets} breakpoint={bp} onChange={save} renderWidget={render} onGesture={setGesture}/></main>
    <footer className="site-footer"><span>© {new Date().getFullYear()} {content.profile.name||'Portfolio'}</span><a className="owner-entry" href="/admin"><LockKeyhole size={13} strokeWidth={1.65} aria-hidden="true"/>{locale==='ru'?'Панель владельца':'Owner panel'}</a></footer>
    {error&&<p className="save-error" role="status">{error}</p>}
-   <AnimatePresence>{selected&&<ProjectDialog key={selected.id} project={selected} locale={locale} preview={preview} onClose={()=>setSelected(null)}/>}</AnimatePresence>
+   <AnimatePresence>{selected&&<ProjectDialog key={selected.project.id} project={selected.project} trigger={selected.trigger} fallbackId={selected.fallbackId} locale={locale} preview={preview} animated={motionEnabled} onClose={()=>setSelected(null)}/>}</AnimatePresence>
   </div>
  </GlassContext.Provider></LayoutGroup></MotionConfig></LazyMotion>;
 }

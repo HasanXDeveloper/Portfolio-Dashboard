@@ -92,18 +92,20 @@ export function Spotify({widget, locale}: {widget: Widget; locale: Locale}) {
   const expanded = widget.size === 'L' && others.length > 0;
 
   return (
-    <div className={`spotify-card ${expanded ? 'spotify-with-tracks' : ''}`}>
+    <div data-track-changed={Boolean(picked)} className={`spotify-card ${expanded ? 'spotify-with-tracks' : ''}`}>
       <a className="spotify-brand" href={trackUrl(track.id)} target="_blank" rel="noopener noreferrer" data-no-drag aria-label={ru ? 'Открыть трек в Spotify' : 'Open track in Spotify'}>
         <img src="/icons/spotify-wordmark.svg" width={76} height={22} alt="Spotify"/>
         <ArrowUpRight size={13} aria-hidden="true"/>
       </a>
       <div className="spotify-feature">
         <a className="spotify-cover-link" href={trackUrl(track.id)} target="_blank" rel="noopener noreferrer" data-no-drag aria-label={`Spotify · ${track.title}`}>
-          <Artwork key={artwork} source={artwork}/>
+          <Artwork key={track.id+artwork} source={artwork}/>
         </a>
         <div className="spotify-track" aria-live="polite">
-          <strong title={track.title}>{track.title}</strong>
-          {track.artist && <span title={track.artist}>{track.artist}</span>}
+          <div className="spotify-track-copy" key={track.id}>
+            <strong title={track.title}>{track.title}</strong>
+            {track.artist && <span title={track.artist}>{track.artist}</span>}
+          </div>
         </div>
         <div className="spotify-actions">
           <button ref={trigger} type="button" className="spotify-listen" aria-haspopup="dialog" onClick={() => setOpened(true)}>

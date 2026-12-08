@@ -21,7 +21,7 @@ export function SafeLink({href,children,className}:{href:string;children:React.R
 export const Markdown=dynamic(()=>import('./Markdown'));
 
 
-export function Renderer({widget:w,content:c,locale,github,preview=false,onProject,weather}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;weather?:WeatherResult;onProject?:(project:Project)=>void}){
+export function Renderer({widget:w,content:c,locale,github,preview=false,onProject,weather}:{widget:Widget;content:Content;locale:Locale;github?:GithubData|null;preview?:boolean;weather?:WeatherResult;onProject?:(project:Project,trigger:HTMLAnchorElement)=>void}){
  const words=t(locale);const p=c.profile;
  const [copied,setCopied]=useState(false);
  const [copyError,setCopyError]=useState(false);
