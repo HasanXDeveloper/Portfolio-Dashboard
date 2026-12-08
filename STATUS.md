@@ -2,7 +2,7 @@
 2026-12-08. Ветка feature/portfolio-dashboard. Выпущен спокойный дизайн и карточки-блоки без режима редактирования.
 
 ## Production / доступ
-- Live e3474c6: https://x0vpn.xyz, portfolio+Caddy active. Release /srv/portfolio/releases/20261208T103434Z-e3474c6. Backup /var/backups/portfolio/portfolio-20261208T103435Z.tar.gz (+sha256). Предыдущий3cac5e2 сохранён для отката. Данные /var/lib/portfolio сохранены; owner ещё не публиковал профиль.
+- Live66483c5: https://x0vpn.xyz, portfolio+Caddy active. Release /srv/portfolio/releases/20261208T104121Z-66483c5. Backup /var/backups/portfolio/portfolio-20261208T104122Z.tar.gz (+sha256). Предыдущиеe3474c6/3cac5e2 сохранены для отката. Данные /var/lib/portfolio сохранены; owner ещё не публиковал профиль.
 - Владелец owner; приватный пароль /etc/portfolio/owner-password (600). Backend/API/SQLite/auth/snapshot/media сохраняются.
 - GitHub HTTPS push раньше блокировался отсутствием авторизации; gh/connector отсутствовали. Не force push/не искать секреты.
 
@@ -22,7 +22,7 @@
 - /tmp/calm-touch-qa.log: отдельный реальный CDP touch resize, hold/drag/reload/native scroll passed15.8с.
 - Software WebGL перегружал VPS; добавлен capability fallback (SwiftShader/llvmpipe/major caveat). Аппаратные refraction/FPS на реальном iPhone не проверены,90+/60FPS не заявлены.
 - Дополнительный native-image-ghost guard + нейтральная подпись проектов: /tmp/calm-finalize-build.log exit0, /tmp/calm-image-qa.log passed11с.
-- Live smoke390/1440 passed: no overflow/old controls, health200, private API401, JS ошибок нет. /tmp/calm-live-smoke.log; live-* снимки — реальные данные.
+- Live smoke390/1440 passed: no overflow/old controls, health200, private API401, JS ошибок нет. /tmp/calm-live-final.log; live-* снимки — реальные данные.
 - Снимки docs/screenshots/calm и отчёт docs/CALM_BLOCKS_RELEASE.md. Все mock stats/test covers только в temp fixture. Public E2E обновлены под прямое управление.
 
 ## Продолжение / ограничения
