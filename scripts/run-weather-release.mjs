@@ -41,7 +41,7 @@ try{
   upstream.on('error',()=>{response.writeHead(502);response.end();});request.pipe(upstream);
  });
  await new Promise(resolve=>proxy.listen(3143,'127.0.0.1',resolve));
- await command([process.env.WEATHER_MOBILE_ONLY?'scripts/weather-mobile-check.mjs':'scripts/weather-browser-check.mjs'],{BASE_URL:origin,VISUAL_HTTPS:'true',E2E_OWNER_PASSWORD:password});
+ await command([process.argv[2] === 'widgets' ? 'scripts/utility-widget-check.mjs' : process.env.WEATHER_MOBILE_ONLY ? 'scripts/weather-mobile-check.mjs' : 'scripts/weather-browser-check.mjs'],{BASE_URL:origin,VISUAL_HTTPS:'true',E2E_OWNER_PASSWORD:password});
 }finally{
  if(proxy){proxy.closeAllConnections();await new Promise(resolve=>proxy.close(resolve));}
  if(server&&server.exitCode===null){const closed=once(server,'exit');server.kill('SIGTERM');await closed;}

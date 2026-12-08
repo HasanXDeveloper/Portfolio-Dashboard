@@ -1,4 +1,12 @@
-# Status
+# Current stage ·2026-12-08
+
+Calendar, Spotify and Quick links added in S/M/L. Default (unpublished) dashboard includes them. Saved owner drafts and public snapshots retain their contents; the owner can add cards in Widgets and layout. Weather uses monochrome Lucide SVGs and the compact city/condition/temperature arrangement. New York and the Open-Meteo cache are unchanged.
+
+Spotify uses the official on-demand player. The app builds the frame URL from validated track IDs and only permits open.spotify.com in frame-src. It sends no requests until Listen, adds no OAuth or autoplay, and keeps a direct track link. Owner music selection is optional. See docs/UTILITY_WIDGETS_RELEASE.md.
+
+39 unit/integration tests, check and standalone build passed. Chromium widths 375/390/1440 passed, including calendar, layout presets, lazy player and publishing a curated track in a disposable DB. This stage is pending live deployment and remote push.
+
+# Previous release
 2026-12-08 · feature/portfolio-dashboard. Water/rim/weather stage deployed and verified.
 
 ## Production / access

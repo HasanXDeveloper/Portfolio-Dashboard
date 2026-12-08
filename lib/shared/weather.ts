@@ -7,8 +7,10 @@ export const weatherPayloadSchema=z.object({temperature:z.number().min(-100).max
 export type WeatherPayload=z.infer<typeof weatherPayloadSchema>;
 export interface WeatherResult{status:'ok'|'stale'|'error'|'unconfigured'|'loading';city:string;country:string;updatedAt:string|null;data:WeatherPayload|null}
 export function weatherWidget(widget:Widget):Widget{return widget.id==='clock'&&widget.type==='clock'?{...widget,type:'weather'}:widget;}
+export type WeatherIconName = 'clear-day' | 'clear-night' | 'partly-cloudy-day' | 'partly-cloudy-night' | 'overcast' | 'fog' | 'drizzle' | 'rain' | 'sleet' | 'snow' | 'thunderstorms';
 export function weatherCondition(code:number,isDay:boolean,locale:'ru'|'en'){
- let icon='overcast',ru='Облачно',en='Cloudy';
+ let icon:WeatherIconName='overcast';
+ let ru='Облачно',en='Cloudy';
  if(code===0){icon=isDay?'clear-day':'clear-night';ru=isDay?'Ясно':'Ясная ночь';en=isDay?'Clear':'Clear night';}
  else if(code<=2){icon=isDay?'partly-cloudy-day':'partly-cloudy-night';ru='Переменная облачность';en='Partly cloudy';}
  else if([45,48].includes(code)){icon='fog';ru='Туман';en='Fog';}

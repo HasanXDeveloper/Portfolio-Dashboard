@@ -12,7 +12,7 @@ export const projectSchema = z.object({
   status: z.enum(['active', 'completed', 'archived']), url: safeUrl, github: safeUrl,
   featured: z.boolean(), published: z.boolean(), date: text(40),
 });
-export const widgetTypes = ['profile', 'projects', 'stack', 'github', 'working', 'experience', 'contact', 'clock', 'weather', 'status', 'music', 'custom'] as const;
+export const widgetTypes = ['profile', 'projects', 'stack', 'github', 'working', 'experience', 'contact', 'clock', 'weather', 'calendar', 'status', 'music', 'spotify', 'shortcuts', 'custom'] as const;
 export const widgetSchema = z.object({
   id: z.string().min(1).max(80).regex(/^[a-zA-Z0-9_-]+$/), type: z.enum(widgetTypes), schemaVersion: z.literal(1),
   title: text(80), visible: z.boolean(), size: z.enum(['S','M','L']),

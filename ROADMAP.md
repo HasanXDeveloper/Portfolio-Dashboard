@@ -10,3 +10,5 @@ Deferred beyond MVP: coding activity providers, Spotify OAuth/playback, TOTP, au
 Owner workflow passed against a production standalone build and temporary SQLite. Visual refactor deployed to x0vpn.xyz; seven widths, Chromium/WebKit/Firefox, mouse/touch and performance measured. Release is pending GitHub authorization/push. Real Safari/iPhone hardware remains untested. See STATUS.md and docs/VISUAL_ACCEPTANCE.md.
 
 - [x] Weather implementation: chosen New York default, owner city search, public published-only forecast, cache/backoff and S/M/L compositions. Release acceptance in docs/WEATHER_RELEASE.md.
+
+- [x] Utility widgets: local calendar, on-demand Spotify player, shortcuts and monochrome weather. See docs/UTILITY_WIDGETS_RELEASE.md.
